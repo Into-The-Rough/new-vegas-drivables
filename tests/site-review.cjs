@@ -94,7 +94,7 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
     await page.locator('#region').selectOption('Long 15');
     assert.equal(await page.locator('.ride-row').count(), 2);
     assert.equal(await page.locator('#focus-pin').count(), 0);
-    assert.match(await page.locator('#discovery-detail').textContent(), /DrivablesNVSE - Long15.esp/);
+    assert.match(await page.locator('#discovery-detail').textContent(), /New Vegas Drivables - Long15.esp/);
     await page.goto(base + '/#menu-defaults');
     assert.equal(await page.locator('#menu').isVisible(), true);
     const defaults = page.locator('table').filter({has:page.locator('caption', {hasText:'Supplied defaults'})});
