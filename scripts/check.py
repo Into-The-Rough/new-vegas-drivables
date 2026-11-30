@@ -29,7 +29,6 @@ assert next(e for e in data['entries'] if e['id'] == 'go-kart')['state'] == 'Rac
 assert next(e for e in data['entries'] if e.get('profile') == 54)['fuel'] == 'Flamer Fuel'
 assert {v['profile'] for v in data['vehicles']} >= set(range(49, 59))
 assert sum(e['region'] == 'Capital Wasteland' for e in data['entries']) == data['counts']['ttwPlacements'] == 11
-assert {v['profile'] for v in data['vehicles'] if v.get('preview')} == {62, 63}
 assert next(e for e in data['entries'] if e['id'] == 'v-030f05')['kind'] == 'discovery'
 assert not any(e.get('profile') == 64 for e in data['entries'])
 assert len(data['courses']) == 6

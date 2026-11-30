@@ -50,8 +50,6 @@ def reference_content(source, config, entries, horses):
                                             'A dog can use the rear position' if c.get('sPassenger3CreatureIdleID') else ''),
                              boost=c.getboolean('bBoost', False), parachute=c.getboolean('bParachuteSupply', False),
                              sound=sound_source(c, profile)))
-        if first.get('preview'):
-            vehicles[-1]['preview'] = True
     courses = []
     for key, name, kind, description, style, access in COURSES:
         lines = (source / f'mod/config/drivables/races/{key}.txt').read_text().splitlines()

@@ -1693,8 +1693,7 @@ window.DRIVABLES = {
       "approximate": false,
       "parts": "No repair items",
       "image": "fleet/hovercraft.webp",
-      "note": "",
-      "preview": true
+      "note": ""
     },
     {
       "id": "shuriken",
@@ -2156,8 +2155,7 @@ window.DRIVABLES = {
       "repair": 0,
       "tools": 0,
       "parts": "No items",
-      "image": "fleet/bmx-studio.webp",
-      "preview": true
+      "image": "fleet/bmx-studio.webp"
     },
     {
       "id": "long15-construction",
@@ -3396,8 +3394,7 @@ window.DRIVABLES = {
       "sound": {
         "source": "Propeller aircraft recordings",
         "detail": "The caged fan uses the small plane’s idle, cruise and power loops. On shutdown the fan winds down. The horn is a hand-cranked klaxon."
-      },
-      "preview": true
+      }
     },
     {
       "profile": 63,
@@ -3419,8 +3416,7 @@ window.DRIVABLES = {
       "sound": {
         "source": "Bicycle recordings",
         "detail": "Pedalling, chain, freewheel, tyres, brakes, bell and landing sounds."
-      },
-      "preview": true
+      }
     },
     {
       "profile": 100,

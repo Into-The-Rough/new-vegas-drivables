@@ -68,7 +68,7 @@
     const skill = entry.kind==='herd' ? entry.survival : entry.repair || 'None';
     $('discovery-detail').innerHTML = `
       <div class="detail-main">
-      <p class="detail-index">${escape(entry.category)}${show ? ' / ' + escape(entry.region) : ''}${entry.preview ? ' · Test build' : ''}</p>
+      <p class="detail-index">${escape(entry.category)}${show ? ' / ' + escape(entry.region) : ''}</p>
       <h3>${escape(entry.name)}</h3>
       ${show ? `<p class="detail-state">${escape(entry.state)}</p>` : ''}
       ${entry.image?`<figure class="detail-image"><a href="assets/${escape(entry.image)}" data-lightbox data-caption="${escape(entry.name)} · vehicle image"><img src="assets/${escape(entry.image)}" width="1024" height="576" alt="${escape(entry.name)} vehicle image"></a><figcaption>View image · enlarge →</figcaption></figure>`:''}

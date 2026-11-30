@@ -136,9 +136,6 @@ def update_catalogue(source, config, entries):
                         note='No jeep is parked anywhere. You have to take one off the NCR.'))
     add_capital_sites(config, records, entries)
     add_skatepark(esm, config, entries)
-    for entry in entries:
-        if entry.get('profile') in (62, 63):
-            entry['preview'] = True
     for ident, location in [('long15-construction', 'Long 15, overpass construction site'), ('long15-junkyard', 'Long 15, Baker Junkyard')]:
         entries.append(dict(id=ident, profile=50, name='Bucket Loader', category='Industrial', kind='discovery',
                             ref=None, location=location, state='Optional patch', condition='Seized machinery', reserve='Empty',

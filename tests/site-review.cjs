@@ -104,7 +104,6 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
     assert.match(await page.locator('#map-message').textContent(), /Capital Wasteland/);
     for (const [id, hasPin] of [['v-000e4a', true], ['v-030f05', false]]) {
       await page.goto(base + '/#ride=' + id);
-      assert.match(await page.locator('#discovery-detail').textContent(), /Test build/);
       assert.equal(await page.locator('#focus-pin').count(), Number(hasPin));
       await page.locator('.detail-image a').click();
       assert.equal(await page.locator('dialog[open] img').evaluate(async image => {
