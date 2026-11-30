@@ -14,13 +14,13 @@ assert len(data['entries']) == sum(data['counts'][key] for key in ('placements',
 assert len({e['id'] for e in data['entries']}) == len(data['entries'])
 assert sum(e['kind']=='discovery' for e in data['entries']) == data['counts']['placements'] == 71
 assert sum(e['kind']=='herd' for e in data['entries']) == 5
-assert len({e['profile'] for e in data['entries'] if 'profile' in e}) == 48
+assert len({e['profile'] for e in data['entries'] if 'profile' in e}) == 47
 assert next(e for e in data['entries'] if e['name']=='Hover Bike')['mapPoint'] is None
 assert next(e for e in data['entries'] if e['name']=='Alien Recon Craft')['fuel'] == 'None'
 assert next(e for e in data['entries'] if e['name']=='Corvega')['fuel'] == 'Reactor Coolant'
 assert '100' in next(e for e in data['entries'] if e['id']=='herd-3')['acquisition']
 assert {e['id'] for e in data['entries'] if e['kind']=='reward'} == {'formula-racer','stunt-biplane','monster-truck','go-kart','shuriken','observation-balloon','supercharged-highwayman','brotherhood-vertibird','nuka-monster-truck','sunset-monster-truck', 'skatepark-skateboard'}
-assert len(data['vehicles']) == len({v['profile'] for v in data['vehicles']}) == 48
+assert len(data['vehicles']) == len({v['profile'] for v in data['vehicles']}) == 47
 assert data['counts']['optionalPlacements'] == 2
 assert {e['id'] for e in data['entries'] if e['state'] == 'Arena loan'} == {'stunt-biplane', 'monster-truck', 'skatepark-skateboard'}
 assert all(e['state'] != 'PENDING' for e in data['entries'])
@@ -29,9 +29,9 @@ assert next(e for e in data['entries'] if e['id'] == 'go-kart')['state'] == 'Rac
 assert next(e for e in data['entries'] if e.get('profile') == 54)['fuel'] == 'Flamer Fuel'
 assert {v['profile'] for v in data['vehicles']} >= set(range(49, 59))
 assert sum(e['region'] == 'Capital Wasteland' for e in data['entries']) == data['counts']['ttwPlacements'] == 11
-assert {v['profile'] for v in data['vehicles'] if v.get('preview')} == {62, 63, 64}
+assert {v['profile'] for v in data['vehicles'] if v.get('preview')} == {62, 63}
 assert next(e for e in data['entries'] if e['id'] == 'v-030f05')['kind'] == 'discovery'
-assert next(e for e in data['entries'] if e['id'] == 'tandem-bicycle')['kind'] == 'excluded'
+assert not any(e.get('profile') == 64 for e in data['entries'])
 assert len(data['courses']) == 6
 assert len(data['rails']) == 9 and all(len(r['point']) == 2 for r in data['rails'])
 assert len(data['arena']) == 12 and all(p['points'] for p in data['arena'])

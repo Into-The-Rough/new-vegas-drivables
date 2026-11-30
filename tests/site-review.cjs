@@ -102,7 +102,7 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
     assert.equal(await page.locator('.ride-row').count(), 11);
     assert.equal(await page.locator('.map-marker').count(), 0);
     assert.match(await page.locator('#map-message').textContent(), /Capital Wasteland/);
-    for (const [id, hasPin] of [['v-000e4a', true], ['v-030f05', false], ['tandem-bicycle', false]]) {
+    for (const [id, hasPin] of [['v-000e4a', true], ['v-030f05', false]]) {
       await page.goto(base + '/#ride=' + id);
       assert.match(await page.locator('#discovery-detail').textContent(), /Test build/);
       assert.equal(await page.locator('#focus-pin').count(), Number(hasPin));

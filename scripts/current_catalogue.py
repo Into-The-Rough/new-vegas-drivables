@@ -61,6 +61,9 @@ AWARDS = [
      'Complete A Valuable Lesson successfully, then collect the award from F10 → Garage inside the Thunderdome. The truck stays in the Thunderdome.'),
 ]
 
+#profiles with no placement or award yet stay off the site
+UNPLACED = {64}
+
 ROAD_JEEP = ('NCR patrols drive these round the Mojave Outpost, Primm, the 188, Boulder City and Novac, NCR troopers on the road '
              'use them too, and NCR hit squads sometimes turn up in one. Take one and it is yours, and the garage can fetch it after that. '
              'Pulling a driver out of one counts as assault, like any other ride you steal off the road.')
@@ -133,16 +136,8 @@ def update_catalogue(source, config, entries):
                         note='No jeep is parked anywhere. You have to take one off the NCR.'))
     add_capital_sites(config, records, entries)
     add_skatepark(esm, config, entries)
-    tandem_base = int(config['Vehicle64']['sForm'].split('|')[1], 16)
-    tandem = records[0x01000000 | tandem_base]
-    entries.append(dict(id='tandem-bicycle', profile=64, name=field(tandem, 'FULL').rstrip(b'\0').decode(),
-                        category='Bikes', kind='excluded', region='Unplaced', location='Console spawn',
-                        ref=None, mapPoint=None, approximate=False, state='Unplaced', condition='Working bicycle',
-                        reserve='No fuel required', fuel='None', repair=0, tools=0, parts='No items', image=None,
-                        acquisition=f'The tandem has no fixed discovery or quest award. Use the console command DrvSpawnVehicle {tandem["editor_id"]} to call one to your position.',
-                        note='A companion who can ride a bicycle can take the rear saddle and pedal with you.'))
     for entry in entries:
-        if entry.get('profile') in (62, 63, 64):
+        if entry.get('profile') in (62, 63):
             entry['preview'] = True
     for ident, location in [('long15-construction', 'Long 15, overpass construction site'), ('long15-junkyard', 'Long 15, Baker Junkyard')]:
         entries.append(dict(id=ident, profile=50, name='Bucket Loader', category='Industrial', kind='discovery',
@@ -155,4 +150,4 @@ def update_catalogue(source, config, entries):
     exported = {e['ref'] for e in entries if e['kind'] == 'discovery'}
     assert managed <= exported, f'undocumented managed placements: {managed - exported}'
     expected_profiles = {int(s[7:]) for s in config.sections() if s.startswith('Vehicle') and s[7:].isdigit() and config[s].get('sRouteClass') != 'horse'}
-    assert {e['profile'] for e in entries if 'profile' in e} == expected_profiles, 'undocumented vehicle profile'
+    assert {e['profile'] for e in entries if 'profile' in e} == expected_profiles - UNPLACED, 'undocumented vehicle profile'

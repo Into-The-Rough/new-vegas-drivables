@@ -46,7 +46,6 @@ def reference_content(source, config, entries, horses):
                              passengerNote=('One dog and one humanoid' if profile == 33 else
                                             'Two humanoids and one dog' if profile == 35 else
                                             'One pillion on the rear saddle' if profile == 62 else
-                                            'A companion pedals from the rear saddle' if profile == 64 else
                                             'Enclosed crew position' if c.getboolean('bPassengerEnclosed', False) else
                                             'A dog can use the rear position' if c.get('sPassenger3CreatureIdleID') else ''),
                              boost=c.getboolean('bBoost', False), parachute=c.getboolean('bParachuteSupply', False),

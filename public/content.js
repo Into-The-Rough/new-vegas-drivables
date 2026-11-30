@@ -1,11 +1,11 @@
 window.DRIVABLES = {
   "counts": {
-    "vehicles": 48,
+    "vehicles": 47,
     "placements": 71,
     "herds": 5,
     "rewards": 11,
     "roadFinds": 1,
-    "unplaced": 1,
+    "unplaced": 0,
     "ttwPlacements": 11,
     "optionalPlacements": 2
   },
@@ -2160,29 +2160,6 @@ window.DRIVABLES = {
       "preview": true
     },
     {
-      "id": "tandem-bicycle",
-      "profile": 64,
-      "name": "Tandem Bicycle",
-      "category": "Bikes",
-      "kind": "excluded",
-      "region": "Unplaced",
-      "location": "Console spawn",
-      "ref": null,
-      "mapPoint": null,
-      "approximate": false,
-      "state": "Unplaced",
-      "condition": "Working bicycle",
-      "reserve": "No fuel required",
-      "fuel": "None",
-      "repair": 0,
-      "tools": 0,
-      "parts": "No items",
-      "image": "fleet/tandem-studio.webp",
-      "acquisition": "The tandem has no fixed discovery or quest award. Use the console command DrvSpawnVehicle DrvTandemBicycle to call one to your position.",
-      "note": "A companion who can ride a bicycle can take the rear saddle and pedal with you.",
-      "preview": true
-    },
-    {
       "id": "long15-construction",
       "profile": 50,
       "name": "Bucket Loader",
@@ -3437,29 +3414,6 @@ window.DRIVABLES = {
       "image": "fleet/bmx-studio.webp",
       "passengers": 0,
       "passengerNote": "",
-      "boost": true,
-      "parachute": false,
-      "sound": {
-        "source": "Bicycle recordings",
-        "detail": "Pedalling, chain, freewheel, tyres, brakes, bell and landing sounds."
-      },
-      "preview": true
-    },
-    {
-      "profile": 64,
-      "name": "Tandem Bicycle",
-      "category": "Bikes",
-      "mph": 23.01,
-      "kmh": 37.03,
-      "description": "Tandem bicycle, three-speed hub gear, long steel frame. Seats two: a companion rides behind and pedals with you.",
-      "fuel": "None",
-      "cargo": 0,
-      "entries": [
-        "tandem-bicycle"
-      ],
-      "image": "fleet/tandem-studio.webp",
-      "passengers": 1,
-      "passengerNote": "A companion pedals from the rear saddle",
       "boost": true,
       "parachute": false,
       "sound": {
