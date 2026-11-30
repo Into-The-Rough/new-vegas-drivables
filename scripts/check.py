@@ -71,6 +71,10 @@ for entry in data['entries']:
         assert len(entry['mapPoint']) == 2 and all(isinstance(n, (int,float)) for n in entry['mapPoint'])
 
 
+#release years inside product names are not dates
+PRODUCT_NAMES = ('Visual C++ 2015-2022', 'DirectX End-User Runtimes (June 2010)')
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -88,6 +92,8 @@ class Links(HTMLParser):
     def handle_data(self, text):
         if 'NVForever' in text:
             text = text.replace('in 2027', 'in a future year')
+        for product in PRODUCT_NAMES:
+            text = text.replace(product, '')
         check_copy(text)
         assert not re.search(r'\bAI\b|artificial intelligence|ChatGPT|Codex', text, re.I), f'unwanted attribution: {text}'
 
