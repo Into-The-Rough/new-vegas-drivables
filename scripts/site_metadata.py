@@ -6,11 +6,11 @@ PAGES = {
     'vehicles.html': ('Vehicle speeds', 'Compare the cars, motorcycles, aircraft, boats and other rides in New Vegas Drivables, with top speeds, fuel supplies and locations.'),
     'locations.html': ('Complete location guide', 'Find vehicle discoveries, wild horse herds, quest rewards and race prizes in New Vegas Drivables. Includes location and quest spoilers.'),
     'sounds.html': ('Sound & passengers', 'Explore the real-world engine recordings behind New Vegas Drivables and check which vehicles can carry your companions.'),
-    'faq.html': ('FAQ', 'New Vegas Drivables release plans, requirements, TTW compatibility, controllers, Steam Deck and settings explained.'),
+    'faq.html': ('FAQ', 'New Vegas Drivables installation on existing saves, Mojave and TTW coverage, NVForever support, controls and settings.'),
     'about.html': ('Ethos & development', 'Why New Vegas Drivables exists and how exploration, handling, sound and player choice shape the mod.'),
     'credits.html': ('Credits', 'Credits and sources for New Vegas Drivables, its vehicle guide, artwork and typeface.'),
     'modders.html': ('Modders', 'Create vehicles for New Vegas Drivables. Guides to meshes, wheels, tyres, glass, lights, configuration, commands and events.'),
-    'patrols.html': ('Road patrols', 'Put your own patrol on the road in New Vegas Drivables. A quest, three lists and the 21 roads the mod already drives.'),
+    'patrols.html': ('Road patrols', 'Put your own patrol on the road in New Vegas Drivables. A quest, four form lists and the 21 roads the mod already drives.'),
 }
 
 

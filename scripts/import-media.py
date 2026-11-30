@@ -25,4 +25,4 @@ path = ROOT / 'public/content.js'
 data = json.loads(path.read_text().removeprefix('window.DRIVABLES = ').removesuffix(';\n'))
 apply_images(data)
 path.write_text('window.DRIVABLES = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
-print('Imported images for all 32 vehicles with thumbnails and eight guide stills.')
+print(f"Imported images for {len(data['vehicles'])} vehicles with thumbnails and {len(CAPTURES)} guide stills.")

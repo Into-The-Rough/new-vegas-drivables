@@ -21,8 +21,11 @@ def defaults(source, config):
     add('Speed units', 'Display', 'iSpeedUnits', ['mph', 'km/h'])
     add('Road dashboard', 'Display', 'iRoadDashboardMode', ['Full', 'Compact', 'Off'])
     add('Vehicles to find', 'World', 'bWorldPlacements', onoff)
+    add('Capital Wasteland finds', 'World', 'bWorldSites', onoff)
     add('Wild horses', 'Horses', 'bWildHorses', onoff)
-    add('Debug free spawning', 'World', 'bSpawnDebug', onoff)
+    debug = configparser.ConfigParser(interpolation=None)
+    debug.read(source / 'mod/config/NewVegasDrivables_debug.ini')
+    rows.append(dict(name='Debug free spawning', value=onoff[debug.getint('Debug', 'bSpawnDebug')]))
     add('Debug spawning in the world', 'World', 'bWorldVehicleSpawning', onoff)
     for name, key in [('Loading screens', 'bLoadingScreens'), ('Loading wheel', 'bLoadingWheel'), ('Main menu background', 'bMainMenuBackground'), ('Stunt XP', 'bStuntXP'), ('Dust', 'bVehicleDust')]:
         add(name, 'Display', key, onoff)

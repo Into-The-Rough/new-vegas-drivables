@@ -25,7 +25,7 @@
     const query = $('search').value.trim().toLowerCase();
     return data.entries.filter(entry => (category==='All' || entry.category===category)
       && ($('region').value==='All' || entry.region===$('region').value)
-      && [entry.name,entry.category,entry.state,$('spoilers').checked?entry.location:''].join(' ').toLowerCase().includes(query));
+      && [entry.name,entry.category,$('spoilers').checked?entry.state:'',$('spoilers').checked?entry.location:''].join(' ').toLowerCase().includes(query));
   }
 
   function shareHash(id) { return `#ride=${encodeURIComponent(id)}`; }
@@ -51,7 +51,7 @@
     entries.forEach(entry => {
       const button = document.createElement('button'); button.className='ride-row'; button.type='button';
       button.dataset.id=entry.id; button.setAttribute('aria-current',String(entry.id===selected));
-      const sub = $('spoilers').checked ? entry.location.split(/: |\. /)[0] : entry.state;
+      const sub = $('spoilers').checked ? entry.location.split(/: |\. /)[0] : entry.category;
       button.innerHTML = `<strong>${escape(entry.name)}</strong><small>${escape(sub)}</small>`;
       button.addEventListener('click', () => {
         select(entry.id);
@@ -68,12 +68,12 @@
     const skill = entry.kind==='herd' ? entry.survival : entry.repair || 'None';
     $('discovery-detail').innerHTML = `
       <div class="detail-main">
-      <p class="detail-index">${escape(entry.category)} / ${escape(entry.region)}</p>
+      <p class="detail-index">${escape(entry.category)}${show ? ' / ' + escape(entry.region) : ''}${entry.preview ? ' · Test build' : ''}</p>
       <h3>${escape(entry.name)}</h3>
-      <p class="detail-state">${escape(entry.state)}</p>
+      ${show ? `<p class="detail-state">${escape(entry.state)}</p>` : ''}
       ${entry.image?`<figure class="detail-image"><a href="assets/${escape(entry.image)}" data-lightbox data-caption="${escape(entry.name)} · vehicle image"><img src="assets/${escape(entry.image)}" width="1024" height="576" alt="${escape(entry.name)} vehicle image"></a><figcaption>View image · enlarge →</figcaption></figure>`:''}
       <p class="detail-location">${escape(show?entry.location:'Exact location hidden. Enable “Show map details” to see directions.')}${show&&entry.approximate?'<small>Regional map pin · follow these directions inside the area.</small>':''}</p>
-      <dl class="requirements"><div><dt>${label}</dt><dd>${escape(skill)}</dd></div><div><dt>Supplies</dt><dd>${escape(entry.parts)}</dd></div><div><dt>Runs on</dt><dd>${escape(entry.fuel)}</dd></div><div><dt>Access</dt><dd>${entry.kind==='herd'?'Tame first':entry.state==='PENDING'?'PENDING':entry.state==='Race loan'?'Loan':entry.kind==='reward'?'Earned':entry.kind==='excluded'?'Not placed':entry.repair?'Restore':entry.state==='Quest reward'?'Quest':'Discover'}</dd></div></dl>
+      ${show ? `<dl class="requirements"><div><dt>${label}</dt><dd>${escape(skill)}</dd></div><div><dt>Supplies</dt><dd>${escape(entry.parts)}</dd></div><div><dt>Runs on</dt><dd>${escape(entry.fuel)}</dd></div><div><dt>Access</dt><dd>${entry.kind==='herd'?'Tame first':entry.state==='PENDING'?'PENDING':['Arena loan','Race loan'].includes(entry.state)?'Loan':entry.kind==='reward'?'Earned':entry.kind==='excluded'?'Not placed':entry.repair?'Restore':entry.state==='Quest reward'?'Quest':'Discover'}</dd></div></dl>` : ''}
       </div>
       <div class="detail-description">
       <p class="detail-label acquisition-label">${entry.kind==='herd'?'Taming':'How to get it'}</p>
@@ -140,7 +140,9 @@
     if (section === 'unlocks') { showView('races'); if (scroll) window.scrollTo({top:0, behavior:'instant'}); return; }
     const id=params.get('ride'); const filter=params.get('category');
     if (id && data.entries.some(entry => entry.id===id)) { showView('placements'); resetFilters(); select(id,false); }
-    else if (filter && categories.includes(filter)) { showView('placements'); resetFilters(); category=filter; render(); }
+    else if (params.has('region') && data.entries.some(entry => entry.region === params.get('region'))) {
+      showView('placements'); resetFilters(); $('region').value = params.get('region'); render();
+    } else if (filter && categories.includes(filter)) { showView('placements'); resetFilters(); category=filter; render(); }
     else if (!section) { showView('home'); return; }
     else return;
     if (scroll) $('placements').scrollIntoView({block:'start'});

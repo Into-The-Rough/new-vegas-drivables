@@ -24,6 +24,7 @@ SOURCES = {
     'pershing': ('Panther and Hetzer', 'Panther engine recordings with Hetzer start and shutdown sounds.'),
     'motorcycle': ('Honda 450cc four-stroke', 'Exhaust-microphone recordings, pitched down for the bike. Also used by the Motor Chariot.'),
     'boat02': ('Dodge Challenger 426 Hemi', 'The boat currently shares the Challenger engine bank.'),
+    'hovercraft': ('Propeller aircraft recordings', 'The caged fan uses the small plane’s idle, cruise and power loops. On shutdown the fan winds down. The horn is a hand-cranked klaxon.'),
     'hoverbike': ('Jet aircraft recordings', 'Jet tarmac and take-off recordings shaped into the Hover Bike’s thrusters, with separate hop, dodge and repulsor effects.'),
     'golf_cart': ('Electric monowheel recordings', 'Compact electric drive sounds. Silent at rest, with a reversing beep and small horn.'),
     'vertibird': ('Military helicopter recordings', 'Separate idle, cruising and strained rotor sounds, plus landing gear and warning effects.'),
@@ -48,5 +49,5 @@ UNPOWERED = {
 
 def sound_source(config, profile):
     key = config.get('sAudioProfile', '')
-    title, detail = SOURCES[key] if key else UNPOWERED[profile]
+    title, detail = SOURCES[key] if key else UNPOWERED[3 if profile in (63, 64) else profile]
     return dict(source=title, detail=detail)

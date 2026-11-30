@@ -50,7 +50,7 @@
     <div class="author-columns"><ol class="author-steps">
       <li><h3>Make the model</h3><p>Author the body, wheel controls and collision in your NIF. Measure the axle positions, wheel sizes, seat and camera points from that model.</p></li>
       <li><h3>Create the vehicle record</h3><p>In your own ESP, add a <strong>CONT</strong> record and point its model path at your NIF. Use <strong>IDLE</strong> records for driver poses. Detached parts usually use <strong>MSTT</strong> records.</p></li>
-      <li><h3>Describe it in a pack</h3><p>Create <code>pack.ini</code> and a vehicle definition under <code>config/NewVegasDrivables/addons/</code>. Give the pack and vehicle stable names. Fill every measured field in the template.</p></li>
+      <li><h3>Describe it in a pack</h3><p>Create <code>pack.ini</code> and a vehicle definition under <code>config/NewVegasDrivables/addons/</code>. Give the pack and vehicle stable names. Fill every measured field in the template. If the car will appear in road patrols, keep <code>sRouteClass=car</code> so the mod can check which roads admit it.</p></li>
       <li><h3>Fit the driver and tune it</h3><p>Choose a driver idle or animation pack, fit the seat and check both cameras. Set mass, engine torque, braking and gear ratios. Keep optional damage disabled until its parts are ready.</p></li>
       <li><h3>Validate, package, then test</h3><p>The author kit checks files and definitions. Check driving, collision, entry, exit and saving in game yourself. Package the ESP, models, textures and definitions as a separate mod.</p></li>
     </ol><aside class="author-aside"><h3>A pack owns its files</h3><pre><code>MyCar/
@@ -75,6 +75,7 @@ sVehicles=vehicles/coupe.ini</code></pre><button type="button" data-copy>Copy ma
 sTemplate=drivables:road-car-v1
 sForm=YourCars.esp|001234
 sPrompt=Drive Coupe
+sRouteClass=car
 sDriverIdleID=YourCars.esp|001235</code></pre><button type="button" data-copy>Copy identity</button></div><p>This is the identity portion only. Complete the geometry and drivetrain fields in the downloaded template.</p><p><code>001234</code> is a local FormID. Leave out the load-order prefix. Keep <code>yourname.cars:coupe</code> unchanged when updating a released pack.</p></div></div></details>
     <details class="author-detail"><summary>Using the author kit</summary><p>From the extracted author kit, create a project, fill in its files and then run validation and packaging. These commands are for a terminal, not the game console.</p><div class="code-sample"><pre><code>python tools\drivables_author.py new --template road-car-v1 --id yourname.cars --output MyCar
 python tools\drivables_author.py validate --pack MyCar --data "PATH_TO_RESOLVED_DATA"
@@ -420,7 +421,7 @@ endif</code></pre><button type="button" data-copy>Copy example</button></div><a 
 <div class="command-body"><p>Start a configured vehicle encounter.</p><div class="code-sample"><pre><code>DrvStartEncounter &lt;encounter quest&gt;</code></pre><button type="button" data-copy>Copy syntax</button></div>
 <dl><dt>Returns</dt><dd>Leader reference, or 0.</dd><dt>Use</dt><dd>Script / console</dd></dl>
 <ul class="argument-list"><li><code>encounter quest</code> · Quest · required</li></ul>
-<p class="reference-note">The quest must belong to a configured encounter.</p><a class="permalink" href="#DrvStartEncounter">Link to DrvStartEncounter →</a></div></details>
+<p class="reference-note">The quest must be running and its script must declare encounter variables. You can test it directly before adding it to DrvEncounters for automatic spawns. A refused spawn shows its reason on screen.</p><a class="permalink" href="#DrvStartEncounter">Link to DrvStartEncounter →</a></div></details>
 <details class="command-entry" id="DrvStartRace" data-group="Races" data-condition="false">
 <summary><span>DrvStartRace</span><span class="command-group">Races</span></summary>
 <div class="command-body"><p>Queue race setup with optional vehicle assignments.</p><div class="code-sample"><pre><code>DrvStartRace [laps] [player vehicle base] [opponent vehicle list]</code></pre><button type="button" data-copy>Copy syntax</button></div>
@@ -539,7 +540,7 @@ endif</code></pre><button type="button" data-copy>Copy example</button></div><p>
 
   <section id="troubleshooting" class="modder-section"><div class="section-intro"><h2>When it doesn’t work</h2><p>Start with the validator’s file, section and field message. For runtime rejection, check <code>new_vegas_drivables.log</code> in the game directory or your mod manager’s overwrite output.</p></div>
     <details class="author-detail"><summary>The pack is rejected</summary><p>Check required plugins, qualified FormIDs, record types, duplicate ownership and missing files. Two packs cannot claim the same vehicle base or livery. Unknown definition keys are errors. INCOMPLETE means a check could not run, not that the pack passed.</p></details>
-    <details class="author-detail"><summary>The car appears, but I cannot mount it</summary><p>Check the loaded rigid body, mass, required control nodes and transforms. Then check any declared part nodes, debris models and driver animations. The log includes the vehicle ID and rejection reason. <a href="#DrvGetVehicleUseFailure">DrvGetVehicleUseFailure</a> can identify a gameplay access restriction.</p></details>
+    <details class="author-detail"><summary>The car appears, but I cannot mount it</summary><p>Check the loaded rigid body, mass, required control nodes and transforms. Then check any declared part nodes, debris models and driver animations. On the release build, reproduce the problem within 15 seconds of loading a save to capture the vehicle ID and rejection reason in the log. <a href="#DrvGetVehicleUseFailure">DrvGetVehicleUseFailure</a> can identify a gameplay access restriction.</p></details>
     <details class="author-detail"><summary>The wheels float, turn strangely or shade incorrectly</summary><p>Compare the exported wheel centres and radii with the INI measurements. Check steering and spin pivots, front/rear offsets and contact probes. For a mirrored wheel, inspect triangle winding and outward normals before changing its textures or specular settings.</p></details>
     <details class="author-detail"><summary>A light or damage feature does nothing</summary><p>Check that the feature is enabled, its parts set is bound and its exact node or shape names exist. For rear lamps, confirm that each glow is a child of its switched parent. Test with a fresh model load after changing the definitions.</p></details>
     <details class="author-detail"><summary>I changed the files, but the old setup remains</summary><p>Restart the game after changing manifests, forms, models, feature definitions or animations. Use the workshop for supported live numeric tuning. Check which copy of the file wins in your mod manager.</p></details>

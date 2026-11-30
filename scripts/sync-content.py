@@ -161,6 +161,8 @@ def export(source):
                             herds=sum(e["kind"] == "herd" for e in entries),
                             rewards=sum(e["kind"] == "reward" for e in entries),
                             roadFinds=sum(e["kind"] == "road" for e in entries),
+                            unplaced=sum(e["kind"] == "excluded" for e in entries),
+                            ttwPlacements=sum(e["region"] == "Capital Wasteland" for e in entries),
                             optionalPlacements=sum(e["region"] == "Long 15" for e in entries)),
                 map=dict(bounds=chart['bounds'], border=chart['border'], area=chart['area'],
                          landmarks=[landmarks[n] for n in key_landmarks]), entries=entries, rails=rails)

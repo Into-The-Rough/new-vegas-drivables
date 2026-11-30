@@ -34,6 +34,8 @@ def reference_content(source, config, entries, horses):
         c = config[f'Vehicle{profile}']
         metres_per_second = c.getfloat('fTopSpeed', fallback=c.getfloat('fSpeedCap', fallback=0)) / 70.0
         description = clean_copy(c.get('sTagline', ''))
+        if profile == 62:
+            description = 'A caged fan drives this scrapyard hovercraft. It slides through turns on the water and can climb gentle banks on its air cushion with the engine running.'
         vehicles.append(dict(profile=profile, name=first['name'], category=first['category'],
                              mph=round(metres_per_second * 2.23693629, 2),
                              kmh=round(metres_per_second * 3.6, 2),
@@ -43,10 +45,14 @@ def reference_content(source, config, entries, horses):
                              passengers=c.getint('iNumCompanions', 0),
                              passengerNote=('One dog and one humanoid' if profile == 33 else
                                             'Two humanoids and one dog' if profile == 35 else
+                                            'One pillion on the rear saddle' if profile == 62 else
+                                            'A companion pedals from the rear saddle' if profile == 64 else
                                             'Enclosed crew position' if c.getboolean('bPassengerEnclosed', False) else
                                             'A dog can use the rear position' if c.get('sPassenger3CreatureIdleID') else ''),
                              boost=c.getboolean('bBoost', False), parachute=c.getboolean('bParachuteSupply', False),
                              sound=sound_source(c, profile)))
+        if first.get('preview'):
+            vehicles[-1]['preview'] = True
     courses = []
     for key, name, kind, description, style, access in COURSES:
         lines = (source / f'mod/config/drivables/races/{key}.txt').read_text().splitlines()

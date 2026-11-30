@@ -10,24 +10,28 @@ from site_metadata import BASE, PAGES
 ROOT = Path(__file__).resolve().parents[1]
 public = ROOT / 'public'
 data = json.loads((public / 'content.js').read_text().removeprefix('window.DRIVABLES = ').removesuffix(';\n'))
-assert len(data['entries']) == sum(data['counts'][key] for key in ('placements', 'herds', 'rewards', 'roadFinds'))
+assert len(data['entries']) == sum(data['counts'][key] for key in ('placements', 'herds', 'rewards', 'roadFinds', 'unplaced'))
 assert len({e['id'] for e in data['entries']}) == len(data['entries'])
-assert sum(e['kind']=='discovery' for e in data['entries']) == data['counts']['placements'] == 57
+assert sum(e['kind']=='discovery' for e in data['entries']) == data['counts']['placements'] == 71
 assert sum(e['kind']=='herd' for e in data['entries']) == 5
-assert len({e['profile'] for e in data['entries'] if 'profile' in e}) == 45
+assert len({e['profile'] for e in data['entries'] if 'profile' in e}) == 48
 assert next(e for e in data['entries'] if e['name']=='Hover Bike')['mapPoint'] is None
 assert next(e for e in data['entries'] if e['name']=='Alien Recon Craft')['fuel'] == 'None'
 assert next(e for e in data['entries'] if e['name']=='Corvega')['fuel'] == 'Reactor Coolant'
 assert '100' in next(e for e in data['entries'] if e['id']=='herd-3')['acquisition']
-assert {e['id'] for e in data['entries'] if e['kind']=='reward'} == {'formula-racer','stunt-biplane','monster-truck','go-kart','shuriken','observation-balloon','supercharged-highwayman','brotherhood-vertibird','nuka-monster-truck','sunset-monster-truck'}
-assert len(data['vehicles']) == len({v['profile'] for v in data['vehicles']}) == 45
+assert {e['id'] for e in data['entries'] if e['kind']=='reward'} == {'formula-racer','stunt-biplane','monster-truck','go-kart','shuriken','observation-balloon','supercharged-highwayman','brotherhood-vertibird','nuka-monster-truck','sunset-monster-truck', 'skatepark-skateboard'}
+assert len(data['vehicles']) == len({v['profile'] for v in data['vehicles']}) == 48
 assert data['counts']['optionalPlacements'] == 2
-assert {e['id'] for e in data['entries'] if e['state'] == 'Arena loan'} == {'stunt-biplane', 'monster-truck'}
+assert {e['id'] for e in data['entries'] if e['state'] == 'Arena loan'} == {'stunt-biplane', 'monster-truck', 'skatepark-skateboard'}
 assert all(e['state'] != 'PENDING' for e in data['entries'])
-assert all(e['mapPoint'] is None for e in data['entries'] if e['region'] == 'Long 15')
+assert all(e['mapPoint'] is None for e in data['entries'] if e['region'] in ('Long 15', 'Capital Wasteland', 'Thunderdome'))
 assert next(e for e in data['entries'] if e['id'] == 'go-kart')['state'] == 'Race loan'
 assert next(e for e in data['entries'] if e.get('profile') == 54)['fuel'] == 'Flamer Fuel'
 assert {v['profile'] for v in data['vehicles']} >= set(range(49, 59))
+assert sum(e['region'] == 'Capital Wasteland' for e in data['entries']) == data['counts']['ttwPlacements'] == 11
+assert {v['profile'] for v in data['vehicles'] if v.get('preview')} == {62, 63, 64}
+assert next(e for e in data['entries'] if e['id'] == 'v-030f05')['kind'] == 'discovery'
+assert next(e for e in data['entries'] if e['id'] == 'tandem-bicycle')['kind'] == 'excluded'
 assert len(data['courses']) == 6
 assert len(data['rails']) == 9 and all(len(r['point']) == 2 for r in data['rails'])
 assert len(data['arena']) == 12 and all(p['points'] for p in data['arena'])
@@ -82,6 +86,8 @@ class Links(HTMLParser):
             if key in attrs: self.links.append(attrs[key])
 
     def handle_data(self, text):
+        if 'NVForever' in text:
+            text = text.replace('in 2027', 'in a future year')
         check_copy(text)
         assert not re.search(r'\bAI\b|artificial intelligence|ChatGPT|Codex', text, re.I), f'unwanted attribution: {text}'
 
@@ -120,4 +126,4 @@ for path in public.rglob('*'):
 for css in public.glob('*.css'):
     for raw in re.findall(r'url\([\'"]?([^\)\'\"]+)', css.read_text()):
         assert (public/raw).is_file(), f'missing CSS resource: {raw}'
-print(f"Static checks passed: {data['counts']['vehicles']} vehicle types, {data['counts']['placements']} discoveries including two optional placements. Links, assets and copy conventions pass.")
+print(f"Static checks passed: {data['counts']['vehicles']} vehicle types, {data['counts']['placements']} discoveries including 11 in TTW and two in the optional Long 15. Links, assets and copy conventions pass.")

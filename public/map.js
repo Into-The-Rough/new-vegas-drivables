@@ -94,9 +94,9 @@
     if (!message.hidden) {
       const title = document.createElement('strong');
       const body = document.createElement('p');
-      const outside = current?.region === 'Big MT' || current?.region === 'Long 15';
+      const outside = ['Big MT', 'Long 15', 'Capital Wasteland', 'Thunderdome'].includes(current?.region);
       title.textContent = !show ? 'Locations hidden' : outside ? current.region : 'No fixed placement';
-      body.textContent = !show ? 'Enable “Show map details” to see map pins and directions.' : outside ? 'This vehicle is outside the Mojave. Follow the directions in its entry.' : 'Check this vehicle’s unlock conditions in its entry.';
+      body.textContent = !show ? 'Enable “Show map details” to see map pins and directions.' : outside ? 'This vehicle is outside the Mojave. Follow the directions in its entry.' : 'See the entry for availability and access.';
       message.append(title, body);
     }
   }

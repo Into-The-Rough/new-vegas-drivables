@@ -95,6 +95,28 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
     assert.equal(await page.locator('.ride-row').count(), 2);
     assert.equal(await page.locator('#focus-pin').count(), 0);
     assert.match(await page.locator('#discovery-detail').textContent(), /New Vegas Drivables - Long15.esp/);
+    await page.goto(base + '/faq.html#ttw');
+    await page.locator('#ttw a').click();
+    await page.locator('#discovery-list .ride-row').first().waitFor();
+    assert.equal(await page.locator('#region').inputValue(), 'Capital Wasteland');
+    assert.equal(await page.locator('.ride-row').count(), 11);
+    assert.equal(await page.locator('.map-marker').count(), 0);
+    assert.match(await page.locator('#map-message').textContent(), /Capital Wasteland/);
+    for (const [id, hasPin] of [['v-000e4a', true], ['v-030f05', false], ['tandem-bicycle', false]]) {
+      await page.goto(base + '/#ride=' + id);
+      assert.match(await page.locator('#discovery-detail').textContent(), /Test build/);
+      assert.equal(await page.locator('#focus-pin').count(), Number(hasPin));
+      await page.locator('.detail-image a').click();
+      assert.equal(await page.locator('dialog[open] img').evaluate(async image => {
+        await image.decode();
+        return image.naturalWidth;
+      }), 1024);
+      await page.getByRole('button', {name:'Close image'}).click();
+    }
+    await page.goto(base + '/#existing-save');
+    assert.match(await page.locator('#existing-save:visible').textContent(), /separate manual save/);
+    await page.goto(base + '/faq.html#nvforever');
+    assert.match(await page.locator('#nvforever').textContent(), /currently unsupported.*2027/);
     await page.goto(base + '/#menu-defaults');
     assert.equal(await page.locator('#menu').isVisible(), true);
     const defaults = page.locator('table').filter({has:page.locator('caption', {hasText:'Supplied defaults'})});

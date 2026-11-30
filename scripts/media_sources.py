@@ -2,13 +2,13 @@
 from PIL import Image
 
 RENDERS = {
-    57: 'highwayman',
     1: 'buggy', 2: 'hotrod', 3: 'rustybicycle', 4: 'motorcycle',
     6: 'skateboard', 7: 'oldrustycar', 8: 'unicycle', 9: 'buggy736',
     10: 'corvega', 11: 'truckflatbed', 12: 'wheelchair', 13: 'highwayman',
     14: 'patrolcar', 16: 'deathcar', 17: 'hopper', 18: 'pogo',
     19: 'hoverbike', 20: 'vertibird', 33: 'motorchariot', 34: 'formula',
     35: 'boat02', 36: 'smallplane', 37: 'b29', 15: 'golfcart',
+    62: 'hovercraft',
 }
 
 STUDIO_RENDERS = {
@@ -17,6 +17,7 @@ STUDIO_RENDERS = {
     39: 'pershing', 40: 'alien', 41: 'commonwealth', 42: 'marine-apc',
     43: 'interceptor', 44: 'desoto', 45: 'biplane', 46: 'monster-truck',
     100: 'go-kart', 47: 'trailer', 48: 'wooden-cart', 58: 'army-jeep',
+    57: 'supercharged-highwayman', 63: 'bmx', 64: 'tandem',
 }
 
 CAPTURES = {
@@ -38,15 +39,20 @@ def vehicle_image(profile):
     return f'fleet/{name}.webp' if name else None
 
 
-def export_renders(source, assets):
-    destination = assets / 'fleet'
-    destination.mkdir(parents=True, exist_ok=True)
-    for name in RENDERS.values():
-        image = Image.open(source / f'mod/textures/interface/loading/drivables/{name}.dds').convert('RGB')
-        #loading textures are stored at 2:1 and displayed at 16:9 in game
-        image = image.resize((1024, 576), Image.Resampling.LANCZOS)
-        image.save(destination / f'{name}.webp', quality=88, method=6)
-        image.resize((320, 180), Image.Resampling.LANCZOS).save(destination / f'{name}-thumb.webp', quality=85, method=6)
+def save_vehicle_image(image, destination):
+    image = image.convert('RGB').resize((1024, 576), Image.Resampling.LANCZOS)
+    image.save(destination, quality=88, method=6)
+    thumbnail = destination.with_name(f'{destination.stem}-thumb.webp')
+    image.resize((320, 180), Image.Resampling.LANCZOS).save(thumbnail, quality=85, method=6)
+
+
+def export_renders(source, assets, names=None):
+    fleet = assets / 'fleet'
+    fleet.mkdir(parents=True, exist_ok=True)
+    for name in RENDERS.values() if names is None else names:
+        with Image.open(source / f'mod/textures/interface/loading/drivables/{name}.dds') as image:
+            #loading textures are stored at 2:1 and displayed at 16:9 in game
+            save_vehicle_image(image, fleet / f'{name}.webp')
 
 
 def apply_images(data):
@@ -56,13 +62,11 @@ def apply_images(data):
             item['image'] = path
 
 
-def export_studio_renders(assets):
-    for name in STUDIO_RENDERS.values():
+def export_studio_renders(assets, names=None):
+    for name in STUDIO_RENDERS.values() if names is None else names:
         path = assets.parents[1] / 'artifacts/studio' / f'{name}.png'
         destination = assets / 'fleet' / f'{name}-studio.webp'
         if not path.exists() and destination.exists():
             continue
-        image = Image.open(path).convert('RGB')
-        image = image.resize((1024, 576), Image.Resampling.LANCZOS)
-        image.save(destination, quality=88, method=6)
-        image.resize((320, 180), Image.Resampling.LANCZOS).save(destination.with_name(f'{name}-studio-thumb.webp'), quality=85, method=6)
+        with Image.open(path) as image:
+            save_vehicle_image(image, destination)

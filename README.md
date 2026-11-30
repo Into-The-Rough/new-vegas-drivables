@@ -84,10 +84,7 @@ profile selects each description. Passenger counts, boost and parachute support
 come directly from the vehicle configuration.
 GitHub Actions publishes the committed export without access to private sources.
 
-The guide covers 45 vehicle types, 55 core discoveries, two optional Long 15
-placements and five wild horse herds, plus rewards, loans and the NCR Army Jeep,
-which is only found on the road. The plain H1 and Stunt Biplane are permanent
-Thunderdome loans, reset between visits. Camp Golf provides the Golf Cart discovery. The go-kart
+The guide covers 48 vehicle types and 71 discoveries, including eleven in TTW and two in the optional Long 15, alongside five wild herds. The Hovercraft, BMX Bike and Tandem Bicycle are test-build additions after the 1.0.0 package. The Tandem has no placed reference. The showroom, arena loans and road finds have separate acquisition entries. Camp Golf provides the Golf Cart discovery. The go-kart
 comes from the `racing.karts` add-on pack rather than the main INI, exported as
 profile 100 with its own studio render. The nine hitching rails are read from
 `tools/add_hitching_rails.py` and drawn on the placement map beside the herds.
@@ -138,12 +135,11 @@ labels, and a weapon-drawn mode. `control-data.js` follows `RideControlsPolicy.h
 the current plane input and parachute input. Shared actions assume the stock
 Fallout pad layout. Stunt combinations use the same button renderer. Check the
 source again when controls change, including tap/hold behaviour. The loading
-options in the FAQ follow `ConfigMenu.cpp` and `LoadingOptions.cpp`. The author's
-requested December target is the only exception to the site's no-dates copy rule.
+options in the FAQ follow `ConfigMenu.cpp` and `LoadingOptions.cpp`. The FAQ allows the author’s tentative 2027 timing for revisiting NVForever.
 
-Additional vehicle images use the mod's 24 studio loading-screen renders. They
+Additional vehicle images use the mod's 25 studio loading-screen renders. They
 are exported at their intended display aspect ratio, with small catalogue
-thumbnails. Additional studio renders cover vehicles without loading-screen artwork. Eight guide stills come from the author's own videos. The source
+thumbnails. Another 23 renders use the matching shipped models and liveries. Eight guide stills come from the author's own videos. The source
 folders and frame positions are recorded in `scripts/media_sources.py`. Refresh
 these with `python3 scripts/import-media.py /path/to/DrivablesNVSE /path/to/Videos`.
 The regular content export retains the vehicle image mapping. The screenshots
@@ -210,10 +206,7 @@ Shared descriptions, canonicals, social previews and the sitemap come from
 `scripts/site_metadata.py`. The homepage has a silent 32-second gameplay preview, downloaded only on demand.
 Its YouTube link uses the author-selected video. Rebuild the preview with
 `python3 scripts/make-gameplay-preview.py /path/to/Videos` (FFmpeg required).
-Release status is on the homepage and in `pages/faq.html`. The release year is the
-only date permitted by the copy check. Installation guidance separates the
-confirmed xNVSE setup and JIP horse-marker support from forthcoming release
-requirements and dependency versions.
+Release status is on the homepage and in `pages/faq.html`. Installation guidance covers prerequisites, first installation on an existing character and rollback with a pre-install save.
 
 Monofonto remains the default. The Simpler text button in the footer changes body text to a
 system sans serif and persists locally across pages. It leaves headings and

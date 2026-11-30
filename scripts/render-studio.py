@@ -31,7 +31,29 @@ MODELS = {
     'trailer': 'trailer_m8a1/trailer_m8a1.nif',
     'wooden-cart': 'wooden_cart/wooden_cart.nif',
     'army-jeep': 'jeep_army/jeep_army_onebody.nif',
+    'bmx': 'bmx/bmx_onebody.nif',
+    'tandem': 'tandem/tandem_onebody.nif',
+    'supercharged-highwayman': 'highwayman/highwayman_onebody.nif',
 }
+
+
+def livery_textures(source, editor_id):
+    from current_catalogue import field, records_in
+    from io import BytesIO
+    import struct
+    manifest = json.loads((source / 'tools/esp_manifest.json').read_text())
+    records = {int(r['form_id'], 16): r for r in records_in(manifest)}
+    record = next(r for r in records.values() if r.get('editor_id') == editor_id)
+    swaps = BytesIO(field(record, 'MODS'))
+    names = {}
+    count, = struct.unpack('<I', swaps.read(4))
+    for _ in range(count):
+        length, = struct.unpack('<I', swaps.read(4))
+        name = swaps.read(length)
+        form, index = struct.unpack('<Ii', swaps.read(8))
+        textures = tuple(b'textures/' + field(records[form], slot).rstrip(b'\0') for slot in ('TX00', 'TX01'))
+        names[index] = (name, textures)
+    return names
 
 
 def extract(source, work, names, game_data=None):
@@ -69,8 +91,12 @@ def extract(source, work, names, game_data=None):
             data.read(stream)
         root = data.roots[0]
         parents = {id(c): n for n in root.tree() if isinstance(n, N.NiNode) for c in n.children if c}
+        swaps = livery_textures(source, 'DrvHighwaymanClean') if name == 'supercharged-highwayman' else {}
+        index = -1
         shapes = []
         for shape in root.tree():
+            if isinstance(shape, N.NiGeometry):
+                index += 1
             if not isinstance(shape, N.NiTriBasedGeom) or not shape.data:
                 continue
             parent, hidden = shape, False
@@ -83,6 +109,11 @@ def extract(source, work, names, game_data=None):
             #animated exhaust and distortion meshes are not part of the parked vehicle
             if not shader or not shader.texture_set or shape.name.startswith(b'##') or b'\\effects\\' in shader.texture_set.textures[0].lower():
                 continue
+            diffuse, normal = shader.texture_set.textures[0], shader.texture_set.textures[1]
+            if index in swaps:
+                expected, (diffuse, normal) = swaps[index]
+                if expected != shape.name:
+                    raise ValueError(f'{name}: livery shape {index} expects {expected!r}, found {shape.name!r}')
             matrix = np.array(shape.get_transform(root).as_list()).T
             raw_vertices, raw_normals = shape.get_skin_deformation() if shape.skin_instance else (shape.data.vertices, shape.data.normals)
             vertices = np.array([v.as_list() for v in raw_vertices]) @ matrix[:3, :3].T + matrix[:3, 3]
@@ -94,8 +125,7 @@ def extract(source, work, names, game_data=None):
             shapes.append(dict(name=shape.name.decode(), vertices=vertices.tolist(),
                                triangles=list(shape.data.get_triangles()), normals=normals.tolist(),
                                uv=[v.as_list() for v in shape.data.uv_sets[0]] if shape.data.num_uv_sets else [],
-                               diffuse=texture(shader.texture_set.textures[0]),
-                               normal=texture(shader.texture_set.textures[1]),
+                               diffuse=texture(diffuse), normal=texture(normal),
                                alpha=alpha is not None))
         if not shapes:
             raise ValueError(f'no visible geometry for {name}')

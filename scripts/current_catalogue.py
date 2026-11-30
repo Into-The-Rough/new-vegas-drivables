@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import struct
+from regional_catalogue import add_capital_sites, add_skatepark
 
 
 def records_in(node):
@@ -42,6 +43,7 @@ DISCOVERIES = [
     ('000D7A', 56, 'Fire Engine', 'Cars', 'Camp Searchlight fire station, southern engine.', 50),
     ('000DC8', 53, 'Scrambler', 'Bikes', 'Red Rock Canyon, by the Great Khan drug lab.', 0),
     ('000DCA', 53, 'Scrambler', 'Bikes', 'Red Rock Canyon, by Papa Khan’s longhouse.', 0),
+    ('000E4A', 62, 'Hovercraft', 'Water', 'Lake Mead, just east of the dock at Fisherman’s Pride Shack.', 0),
 ]
 
 AWARDS = [
@@ -66,7 +68,8 @@ ROAD_JEEP = ('NCR patrols drive these round the Mojave Outpost, Primm, the 188, 
 
 def update_catalogue(source, config, entries):
     manifest = json.loads((source / 'tools/esp_manifest.json').read_text())
-    assert hashlib.sha256((source / 'dist/New Vegas Drivables.esm').read_bytes()).hexdigest() == manifest['expected_sha256'], 'refresh the form manifest before exporting'
+    esm = (source / 'dist/New Vegas Drivables.esm').read_bytes()
+    assert hashlib.sha256(esm).hexdigest() == manifest['expected_sha256'], 'refresh the form manifest before exporting'
     records = {int(r['form_id'], 16): r for r in records_in(manifest)}
     for entry in entries:
         if 'profile' not in entry: continue
@@ -107,6 +110,9 @@ def update_catalogue(source, config, entries):
             note = 'Restoration moves the cleaner onto nearby ground beside the wreckage.'
         if profile == 51:
             note = 'The separate museum exhibit is unchanged. Completing Volare! is not required for this jet.'
+        if profile == 62:
+            state = 'Ready to pilot'
+            acquisition = 'Board the working hovercraft off the dock. Check the fuel gauge before setting off. One companion can ride behind you.'
         entries.append(dict(id='v-' + ref.lower(), profile=profile, name=name, category=category,
                             kind='discovery', ref=ref, location=location, state=state,
                             condition='Seized machinery' if repair else 'Working vehicle', reserve=reserve,
@@ -125,6 +131,19 @@ def update_catalogue(source, config, entries):
                         reserve='2 to 8 percent of a tank when taken from traffic', acquisition=ROAD_JEEP, fuel=supply(config['Vehicle58']), repair=0, tools=0,
                         region='Unlocks', mapPoint=None, approximate=False, parts='No repair items', image=None,
                         note='No jeep is parked anywhere. You have to take one off the NCR.'))
+    add_capital_sites(config, records, entries)
+    add_skatepark(esm, config, entries)
+    tandem_base = int(config['Vehicle64']['sForm'].split('|')[1], 16)
+    tandem = records[0x01000000 | tandem_base]
+    entries.append(dict(id='tandem-bicycle', profile=64, name=field(tandem, 'FULL').rstrip(b'\0').decode(),
+                        category='Bikes', kind='excluded', region='Unplaced', location='Console spawn',
+                        ref=None, mapPoint=None, approximate=False, state='Unplaced', condition='Working bicycle',
+                        reserve='No fuel required', fuel='None', repair=0, tools=0, parts='No items', image=None,
+                        acquisition=f'The tandem has no fixed discovery or quest award. Use the console command DrvSpawnVehicle {tandem["editor_id"]} to call one to your position.',
+                        note='A companion who can ride a bicycle can take the rear saddle and pedal with you.'))
+    for entry in entries:
+        if entry.get('profile') in (62, 63, 64):
+            entry['preview'] = True
     for ident, location in [('long15-construction', 'Long 15, overpass construction site'), ('long15-junkyard', 'Long 15, Baker Junkyard')]:
         entries.append(dict(id=ident, profile=50, name='Bucket Loader', category='Industrial', kind='discovery',
                             ref=None, location=location, state='Optional patch', condition='Seized machinery', reserve='Empty',

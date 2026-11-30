@@ -67,7 +67,7 @@
     "group": "NPC driving",
     "description": "Start a configured vehicle encounter.",
     "returns": "Leader reference, or 0.",
-    "note": "The quest must belong to a configured encounter."
+    "note": "The quest must be running and its script must declare encounter variables. You can test it directly before adding it to DrvEncounters for automatic spawns. A refused spawn shows its reason on screen."
   },
   "DrvGetEncounterAlive": {
     "group": "NPC driving",
