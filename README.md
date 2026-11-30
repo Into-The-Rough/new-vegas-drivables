@@ -84,7 +84,7 @@ profile selects each description. Passenger counts, boost and parachute support
 come directly from the vehicle configuration.
 GitHub Actions publishes the committed export without access to private sources.
 
-The guide covers 47 vehicle types and 71 discoveries, including eleven in TTW and two in the optional Long 15, alongside five wild herds. The Tandem Bicycle stays off the site until it has a placement or award (`UNPLACED` in `current_catalogue.py`). The showroom, arena loans and road finds have separate acquisition entries. Camp Golf provides the Golf Cart discovery. The go-kart
+The guide covers 48 vehicle types and 72 discoveries, including eleven in TTW and two in the optional Long 15, alongside five wild herds. The showroom, arena loans and road finds have separate acquisition entries. Camp Golf provides the Golf Cart discovery. The go-kart
 comes from the `racing.karts` add-on pack rather than the main INI, exported as
 profile 100 with its own studio render. The nine hitching rails are read from
 `tools/add_hitching_rails.py` and drawn on the placement map beside the herds.

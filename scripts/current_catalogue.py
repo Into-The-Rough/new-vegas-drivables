@@ -44,6 +44,7 @@ DISCOVERIES = [
     ('000DC8', 53, 'Scrambler', 'Bikes', 'Red Rock Canyon, by the Great Khan drug lab.', 0),
     ('000DCA', 53, 'Scrambler', 'Bikes', 'Red Rock Canyon, by Papa Khan’s longhouse.', 0),
     ('000E4A', 62, 'Hovercraft', 'Water', 'Lake Mead, just east of the dock at Fisherman’s Pride Shack.', 0),
+    ('000E4E', 64, 'Tandem Bicycle', 'Bikes', '188 Trading Post, on its side in the road under the southern span of the overpass.', 0),
 ]
 
 AWARDS = [
@@ -60,9 +61,6 @@ AWARDS = [
     ('sunset-monster-truck', 46, 'Sunset Sarsaparilla Monster Truck', 'Cars', 'Complete A Valuable Lesson',
      'Complete A Valuable Lesson successfully, then collect the award from F10 → Garage inside the Thunderdome. The truck stays in the Thunderdome.'),
 ]
-
-#profiles with no placement or award yet stay off the site
-UNPLACED = {64}
 
 ROAD_JEEP = ('NCR patrols drive these round the Mojave Outpost, Primm, the 188, Boulder City and Novac, NCR troopers on the road '
              'use them too, and NCR hit squads sometimes turn up in one. Take one and it is yours, and the garage can fetch it after that. '
@@ -105,6 +103,7 @@ def update_catalogue(source, config, entries):
         reserve = 'Empty' if repair else 'Check before departure'
         state = 'Repair needed' if repair else 'Ready to fly'
         note = ''
+        condition = 'Seized machinery' if repair else 'Working vehicle'
         if profile == 53:
             state, reserve = 'Khan-owned', 'Quarter tank'
             acquisition = ('This is a working Great Khan bike. Taking it before it is yours counts as theft.' if ref == '000DC8' else
@@ -116,9 +115,13 @@ def update_catalogue(source, config, entries):
         if profile == 62:
             state = 'Ready to pilot'
             acquisition = 'Board the working hovercraft off the dock. Check the fuel gauge before setting off. One companion can ride behind you.'
+        if profile == 64:
+            state, reserve, condition = 'Ready to ride', 'No fuel required', 'Working, laid on its side'
+            acquisition = 'Ride it. It is free and unowned.'
+            note = 'A companion rides behind you on the rear saddle and pedals.'
         entries.append(dict(id='v-' + ref.lower(), profile=profile, name=name, category=category,
                             kind='discovery', ref=ref, location=location, state=state,
-                            condition='Seized machinery' if repair else 'Working vehicle', reserve=reserve,
+                            condition=condition, reserve=reserve,
                             acquisition=acquisition, fuel=supply(config[f'Vehicle{profile}']), repair=repair,
                             tools=1 if repair else 0, region='Mojave',
                             mapPoint=list(struct.unpack('<6f', field(record, 'DATA'))[:2]), approximate=False,
@@ -147,4 +150,4 @@ def update_catalogue(source, config, entries):
     exported = {e['ref'] for e in entries if e['kind'] == 'discovery'}
     assert managed <= exported, f'undocumented managed placements: {managed - exported}'
     expected_profiles = {int(s[7:]) for s in config.sections() if s.startswith('Vehicle') and s[7:].isdigit() and config[s].get('sRouteClass') != 'horse'}
-    assert {e['profile'] for e in entries if 'profile' in e} == expected_profiles - UNPLACED, 'undocumented vehicle profile'
+    assert {e['profile'] for e in entries if 'profile' in e} == expected_profiles, 'undocumented vehicle profile'

@@ -102,7 +102,7 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
     assert.equal(await page.locator('.ride-row').count(), 11);
     assert.equal(await page.locator('.map-marker').count(), 0);
     assert.match(await page.locator('#map-message').textContent(), /Capital Wasteland/);
-    for (const [id, hasPin] of [['v-000e4a', true], ['v-030f05', false]]) {
+    for (const [id, hasPin] of [['v-000e4a', true], ['v-030f05', false], ['v-000e4e', true]]) {
       await page.goto(base + '/#ride=' + id);
       assert.equal(await page.locator('#focus-pin').count(), Number(hasPin));
       await page.locator('.detail-image a').click();

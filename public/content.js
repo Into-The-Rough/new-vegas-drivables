@@ -1,7 +1,7 @@
 window.DRIVABLES = {
   "counts": {
-    "vehicles": 47,
-    "placements": 71,
+    "vehicles": 48,
+    "placements": 72,
     "herds": 5,
     "rewards": 11,
     "roadFinds": 1,
@@ -1694,6 +1694,31 @@ window.DRIVABLES = {
       "parts": "No repair items",
       "image": "fleet/hovercraft.webp",
       "note": ""
+    },
+    {
+      "id": "v-000e4e",
+      "profile": 64,
+      "name": "Tandem Bicycle",
+      "category": "Bikes",
+      "kind": "discovery",
+      "ref": "000E4E",
+      "location": "188 Trading Post, on its side in the road under the southern span of the overpass.",
+      "state": "Ready to ride",
+      "condition": "Working, laid on its side",
+      "reserve": "No fuel required",
+      "acquisition": "Ride it. It is free and unowned.",
+      "fuel": "None",
+      "repair": 0,
+      "tools": 0,
+      "region": "Mojave",
+      "mapPoint": [
+        30280.0,
+        30600.0
+      ],
+      "approximate": false,
+      "parts": "No repair items",
+      "image": "fleet/tandem-studio.webp",
+      "note": "A companion rides behind you on the rear saddle and pedals."
     },
     {
       "id": "shuriken",
@@ -3411,6 +3436,28 @@ window.DRIVABLES = {
       "image": "fleet/bmx-studio.webp",
       "passengers": 0,
       "passengerNote": "",
+      "boost": true,
+      "parachute": false,
+      "sound": {
+        "source": "Bicycle recordings",
+        "detail": "Pedalling, chain, freewheel, tyres, brakes, bell and landing sounds."
+      }
+    },
+    {
+      "profile": 64,
+      "name": "Tandem Bicycle",
+      "category": "Bikes",
+      "mph": 23.01,
+      "kmh": 37.03,
+      "description": "Tandem bicycle, three-speed hub gear, long steel frame. Seats two: a companion rides behind and pedals with you.",
+      "fuel": "None",
+      "cargo": 0,
+      "entries": [
+        "v-000e4e"
+      ],
+      "image": "fleet/tandem-studio.webp",
+      "passengers": 1,
+      "passengerNote": "A companion pedals from the rear saddle",
       "boost": true,
       "parachute": false,
       "sound": {
