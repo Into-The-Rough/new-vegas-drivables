@@ -10,17 +10,24 @@ from site_metadata import BASE, PAGES
 ROOT = Path(__file__).resolve().parents[1]
 public = ROOT / 'public'
 data = json.loads((public / 'content.js').read_text().removeprefix('window.DRIVABLES = ').removesuffix(';\n'))
-assert len(data['entries']) == sum(data['counts'][key] for key in ('placements', 'herds', 'rewards', 'roadFinds', 'unplaced'))
+assert len(data['entries']) == sum(data['counts'][key] for key in ('placements', 'services', 'herds', 'rewards', 'roadFinds', 'unplaced'))
 assert len({e['id'] for e in data['entries']}) == len(data['entries'])
-assert sum(e['kind']=='discovery' for e in data['entries']) == data['counts']['placements'] == 72
+assert sum(e['kind']=='discovery' for e in data['entries']) == data['counts']['placements'] == 87
 assert sum(e['kind']=='herd' for e in data['entries']) == 5
-assert len({e['profile'] for e in data['entries'] if 'profile' in e}) == 48
+assert len({e['profile'] for e in data['entries'] if 'profile' in e}) == 52
+entries = {e['id']: e for e in data['entries']}
+for prefix, count in [('lasso', 4), ('wingsuit', 2), ('glider', 3), ('brahmin', 2), ('bighorner', 2), ('flea', 2)]:
+    finds = [e for id, e in entries.items() if id.startswith(prefix + '-')]
+    assert len(finds) == count and all(e['guide'] and (e['mapPoint'] or e['region'] == 'Thunderdome') for e in finds)
+assert entries['gibson-crusher']['kind'] == 'service' and entries['gibson-crusher']['mapPoint']
+assert entries['bighorner-goodsprings']['survival'] == '40'
+assert entries['flea-repconn']['repair'] == 40
 assert next(e for e in data['entries'] if e['name']=='Hover Bike')['mapPoint'] is None
 assert next(e for e in data['entries'] if e['name']=='Alien Recon Craft')['fuel'] == 'None'
 assert next(e for e in data['entries'] if e['name']=='Corvega')['fuel'] == 'Reactor Coolant'
 assert '100' in next(e for e in data['entries'] if e['id']=='herd-3')['acquisition']
 assert {e['id'] for e in data['entries'] if e['kind']=='reward'} == {'formula-racer','stunt-biplane','monster-truck','go-kart','shuriken','observation-balloon','supercharged-highwayman','brotherhood-vertibird','nuka-monster-truck','sunset-monster-truck', 'skatepark-skateboard'}
-assert len(data['vehicles']) == len({v['profile'] for v in data['vehicles']}) == 48
+assert len(data['vehicles']) == len({v['profile'] for v in data['vehicles']}) == 52
 assert data['counts']['optionalPlacements'] == 2
 assert {e['id'] for e in data['entries'] if e['state'] == 'Arena loan'} == {'stunt-biplane', 'monster-truck', 'skatepark-skateboard'}
 assert all(e['state'] != 'PENDING' for e in data['entries'])
@@ -31,6 +38,9 @@ assert {v['profile'] for v in data['vehicles']} >= set(range(49, 59))
 assert sum(e['region'] == 'Capital Wasteland' for e in data['entries']) == data['counts']['ttwPlacements'] == 11
 assert next(e for e in data['entries'] if e['id'] == 'v-030f05')['kind'] == 'discovery'
 assert next(e for e in data['entries'] if e['id'] == 'v-000e4e')['mapPoint'] == [30280, 30600]
+kits = {v['name']: v['kit'] for v in data['vehicles'] if 'kit' in v}
+assert len(kits) == 16 and kits['Highwayman'] == dict(plate=True, tint=True, body=True)
+assert not kits['Formula Racer']['tint'] and not kits['NCR Army Jeep']['plate']
 assert len(data['courses']) == 6
 assert len(data['rails']) == 9 and all(len(r['point']) == 2 for r in data['rails'])
 assert len(data['arena']) == 12 and all(p['points'] for p in data['arena'])
@@ -107,6 +117,8 @@ for name, page in pages.items():
         assert not url.path.startswith('/'), f'absolute asset path breaks project Pages: {raw}'
         target = public/unquote(url.path) if url.path else public/name
         assert target.exists(), f'missing asset {raw} in {name}'
+        if url.fragment.startswith('ride='):
+            assert unquote(url.fragment[5:]) in entries, f'unknown entry: {raw}'
         if url.fragment and '=' not in url.fragment and target.name in pages:
             assert url.fragment in pages[target.name].ids, f'missing anchor: {raw}'
 for name in PAGES:

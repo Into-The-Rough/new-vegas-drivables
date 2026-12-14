@@ -144,6 +144,9 @@ def export(source):
                                          46:'Parked near the Thunderdome arrival point. This loan stays in the arena.'}[n],
                             fuel=raw['fuel_type'].replace('Jerry Can','Jerry Cans'), reserve='See unlock conditions',
                             repair=0, tools=0, parts='No repair items', image=None, ref=None, note=''))
+    flea = configparser.ConfigParser(interpolation=None, strict=False)
+    flea.read(source / 'mod/config/NewVegasDrivables/addons/chryslus.flea/vehicle.ini')
+    config.read_dict({'Vehicle101': dict(flea['Vehicle restored'])})
     update_catalogue(source, config, entries)
     key_landmarks = ['Goodsprings','Primm','Novac','Jacobstown','Nellis Air Force Base','Hoover Dam',
                      'Boulder City','Camp Searchlight','Camp McCarran']
@@ -158,6 +161,7 @@ def export(source):
     assert len(rails) == 9, rails
     data = dict(counts=dict(vehicles=len({e["profile"] for e in entries if "profile" in e}),
                             placements=sum(e["kind"] == "discovery" for e in entries),
+                            services=sum(e["kind"] == "service" for e in entries),
                             herds=sum(e["kind"] == "herd" for e in entries),
                             rewards=sum(e["kind"] == "reward" for e in entries),
                             roadFinds=sum(e["kind"] == "road" for e in entries),

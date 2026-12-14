@@ -23,6 +23,11 @@
   }
   const rowMarkup = row => `<li><div>${cap(row[0])}<span class="press-kind">${escape(row[2])}</span></div><strong>${escape(row[1])}</strong></li>`;
   function keyboardDiagram(ride) {
+    if (rides[ride].special) {
+      const shortcuts = window.DRIVABLES_KEYBOARD.rides[ride].controls.slice(0,3);
+      return '<div class="keyboard-diagram"><div class="keyboard-shortcuts">' +
+        shortcuts.map(([key,action]) => '<div>'+cap(key)+'<span>'+escape(action)+'</span></div>').join('') + '</div></div>';
+    }
     return `<div class="keyboard-diagram"><div><div class="movement-keys" aria-label="Movement keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><p>Movement, steering or throttle</p></div><div class="keyboard-shortcuts"><div>${cap('F10')}<span>Drivables menu</span></div><div>${cap('F')}<span>Camera</span></div><div>${cap('E')}<span>${ride === 'parachute' ? 'Deploy / cut away' : 'Get off / exit'}</span></div></div></div>`;
   }
   function stuntMarkup(key) {
@@ -36,7 +41,7 @@
   function render() {
     const id = $('control-ride').value;
     const keyboard = device === 'keyboard';
-    const ride = keyboard ? {...rides[id], ...window.DRIVABLES_KEYBOARD.rides[id], note:window.DRIVABLES_KEYBOARD.rides[id].note} : rides[id];
+    const ride = keyboard ? {...rides[id], ...window.DRIVABLES_KEYBOARD.rides[id]} : rides[id];
     $('weapon-choice').hidden = !ride.weapon;
     const drawn = ride.weapon && $('control-weapon').checked;
     let rows = ride.controls.map(row => row.slice());
@@ -51,12 +56,12 @@
       rows = rows.filter(r => r[0] !== 'LB' && r[0] !== 'RB' && !swapped.includes(r[0]) && !(id === 'horse' && ['DLeft','L3'].includes(r[0])));
       rows.push(...(ride.drawn || []),['LB','Aim weapon','Hold'],['RB','Fire weapon','Hold'],['X','Reload / holster','Tap / hold']);
     } else if (ride.weapon) rows.push(['X','Draw weapon','Press']);
-    if (id !== 'parachute') rows.push([keyboard ? 'E' : 'A','Get off / exit','Press'],[keyboard ? 'Tab' : 'B','Open Pip-Boy','Press']);
-    rows.push([keyboard ? 'F' : 'Back','Change camera','Tap']);
+    if (!ride.special && id !== 'parachute') rows.push([keyboard ? 'E' : 'A','Get off / exit','Press'],[keyboard ? 'Tab' : 'B','Open Pip-Boy','Press']);
+    if (!ride.special) rows.push([keyboard ? 'F' : 'Back','Change camera','Tap']);
     if (ride.recover) rows.push([keyboard ? 'T' : 'Back','Recover when safe',keyboard ? 'Press' : 'Hold for 0.7 seconds']);
     $('control-title').textContent = `${ride.name}${drawn ? ' · weapon drawn' : ''}`;
     $('controller-picture').innerHTML = keyboard ? keyboardDiagram(id) : diagram([...rows,...(ride.extras || [])],ride.name);
-    $('control-diagram-note').textContent = keyboard ? 'Standard keyboard and mouse defaults. Game control remaps and F10 settings can change these.' : 'Default bindings. Bright buttons are used by this ride.';
+    $('control-diagram-note').textContent = keyboard ? 'Standard keyboard and mouse defaults. Game control remaps and F10 settings can change these.' : 'Default bindings. Bright buttons show which controls are used.';
     sizeDiagram();
     $('control-rows').innerHTML = rows.map(rowMarkup).join('');
     $('control-extras').hidden = !ride.extras;
@@ -75,7 +80,13 @@
     }
   };
   $('control-ride').innerHTML = Object.entries(rides).map(([id,ride])=>`<option value="${id}">${escape(ride.name)}</option>`).join('');
-  $('control-ride').addEventListener('change',()=>{$('control-weapon').checked=false;render();});
+  $('control-ride').addEventListener('change',()=>{
+    if (location.hash.startsWith('#controls=')) {
+      try { history.replaceState(null,'','#controls='+$('control-ride').value); } catch {}
+    }
+    $('control-weapon').checked=false;
+    render();
+  });
   $('control-weapon').addEventListener('change',render);
   document.querySelectorAll('[data-control-device]').forEach(select=>select.addEventListener('change',()=>{
     device=select.value;

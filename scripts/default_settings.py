@@ -11,6 +11,14 @@ def defaults(source, config):
         assert value is not None, key
         rows.append(dict(name=label, value=choices[int(value)] if choices else str(value)))
     onoff = ['Off', 'On']
+    add('Potato mode', 'Performance', 'bPotatoMode', onoff, '0')
+    add('Easy roads', 'Handling', 'bEasyRoads', onoff)
+    add('Remember vehicle POV', 'Camera', 'bRememberVehiclePOV', onoff)
+    add('Rain on the windscreen', 'Display', 'bGlassRain', onoff)
+    add('Ride popups', 'Display', 'bRidePopups', onoff)
+    add('Native compass', 'Display', 'bDrivingNativeCompass', onoff)
+    add('Fit short driver to seat', 'Handling', 'bFitShortDriver', onoff)
+    add('Fusion Flea at REPCONN', 'World', 'bWorldFusionFlea', onoff)
     add('Handling preset', 'Handling', 'iHandlingPreset', ['Arcade', 'Balanced', 'Sim'])
     add('Jump assist', 'Handling', 'iJumpAssist', ['Realistic', 'Balanced', 'Fun'])
     add('Camera motion', 'Camera', 'iCameraMotion', ['Full', 'Reduced', 'Off'])
@@ -27,9 +35,9 @@ def defaults(source, config):
     debug.read(source / 'mod/config/NewVegasDrivables_debug.ini')
     rows.append(dict(name='Debug free spawning', value=onoff[debug.getint('Debug', 'bSpawnDebug')]))
     add('Debug spawning in the world', 'World', 'bWorldVehicleSpawning', onoff)
-    for name, key in [('Loading screens', 'bLoadingScreens'), ('Loading wheel', 'bLoadingWheel'), ('Main menu background', 'bMainMenuBackground'), ('Stunt XP', 'bStuntXP'), ('Dust', 'bVehicleDust')]:
+    for name, key in [('Stunt XP', 'bStuntXP'), ('Dust', 'bVehicleDust')]:
         add(name, 'Display', key, onoff)
-    add('Horse view steering', 'Handling', 'bMountViewSteer', onoff)
+    add('Mount view steering', 'Handling', 'bMountViewSteer', onoff)
     add('Horse gait ladder', 'Horses', 'bHorseGaitLadder', onoff)
     density = ['Quiet', 'Normal', 'Busy'][traffic.getint('Traffic', 'iDensity')]
     rows.extend([

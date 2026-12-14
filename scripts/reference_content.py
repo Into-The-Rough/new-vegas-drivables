@@ -1,4 +1,5 @@
 """Public vehicle specifications and course outlines from the shipped settings."""
+import configparser
 import re
 from pathlib import Path
 from site_copy import clean_copy
@@ -27,6 +28,8 @@ COURSES = [
 
 
 def reference_content(source, config, entries, horses):
+    kits = configparser.ConfigParser()
+    kits.read(source / 'mod/config/NewVegasDrivablesKits.ini')
     vehicles = []
     for profile in sorted({e['profile'] for e in entries if 'profile' in e}):
         placements = [e for e in entries if e.get('profile') == profile]
@@ -34,6 +37,8 @@ def reference_content(source, config, entries, horses):
         c = config[f'Vehicle{profile}']
         metres_per_second = c.getfloat('fTopSpeed', fallback=c.getfloat('fSpeedCap', fallback=0)) / 70.0
         description = clean_copy(c.get('sTagline', ''))
+        if profile == 65:
+            description = 'A folding, single-seat glider. Drop the pack outdoors, launch into clear space and circle in thermals.'
         if profile == 62:
             description = 'A caged fan drives this scrapyard hovercraft. It slides through turns on the water and can climb gentle banks on its air cushion with the engine running.'
         vehicles.append(dict(profile=profile, name=first['name'], category=first['category'],
@@ -51,6 +56,11 @@ def reference_content(source, config, entries, horses):
                                             'A dog can use the rear position' if c.get('sPassenger3CreatureIdleID') else ''),
                              boost=c.getboolean('bBoost', False), parachute=c.getboolean('bParachuteSupply', False),
                              sound=sound_source(c, profile)))
+        section = 'drivables:form-' + c.get('sForm', '').split('|')[-1].lower()
+        if section in kits:
+            parts = kits[section]['sParts'].split(',')
+            vehicles[-1]['kit'] = dict(plate='plate' in parts, tint='tint' in parts, body=any(part not in ('tint', 'plate') for part in parts))
+    assert len(kits.sections()) == sum('kit' in vehicle for vehicle in vehicles), 'unlisted garage kits'
     courses = []
     for key, name, kind, description, style, access in COURSES:
         lines = (source / f'mod/config/drivables/races/{key}.txt').read_text().splitlines()

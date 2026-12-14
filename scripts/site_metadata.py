@@ -2,11 +2,11 @@ from html import escape
 
 BASE = 'https://into-the-rough.github.io/new-vegas-drivables/'
 PAGES = {
-    'index.html': ('New Vegas Drivables', 'Cars, bikes, aircraft, boats and horses for Fallout: New Vegas. Watch gameplay, explore placements and learn the controls, races and horse taming.'),
+    'index.html': ('New Vegas Drivables', 'Find rides, mounts, the wingsuit, glider and Cowboy Lasso in Fallout: New Vegas. Explore the placement map, controls and garage guide for Drivables 1.1.0.'),
     'vehicles.html': ('Vehicle speeds', 'Compare the cars, motorcycles, aircraft, boats and other rides in New Vegas Drivables, with top speeds, fuel supplies and locations.'),
-    'locations.html': ('Complete location guide', 'Find vehicle discoveries, wild horse herds, quest rewards and race prizes in New Vegas Drivables. Includes location and quest spoilers.'),
+    'locations.html': ('Complete location guide', 'Find vehicles, mounts, flight packs, lassos, the car crusher and rewards in New Vegas Drivables. Includes location and quest spoilers.'),
     'sounds.html': ('Sound & passengers', 'Explore the real-world engine recordings behind New Vegas Drivables and check which vehicles can carry your companions.'),
-    'faq.html': ('FAQ', 'New Vegas Drivables installation on existing saves, Mojave and TTW coverage, NVForever support, controls and settings.'),
+    'faq.html': ('FAQ', 'New Vegas Drivables FAQ covering installation, TTW, flight, the lasso, storage, garage prices, controls, Mounts Only and Potato mode.'),
     'about.html': ('Ethos & development', 'Why New Vegas Drivables exists and how exploration, handling, sound and player choice shape the mod.'),
     'credits.html': ('Credits', 'Credits and sources for New Vegas Drivables, its vehicle guide, artwork and typeface.'),
     'modders.html': ('Modders', 'Create vehicles for New Vegas Drivables. Guides to meshes, wheels, tyres, glass, lights, configuration, commands and events.'),

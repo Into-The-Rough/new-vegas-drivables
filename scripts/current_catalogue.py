@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 import struct
+from field_finds import field_finds
 from regional_catalogue import add_capital_sites, add_skatepark
 
 
@@ -146,8 +147,9 @@ def update_catalogue(source, config, entries):
                             fuel='Reactor Coolant', repair=35, tools=1, region='Long 15', mapPoint=None,
                             approximate=False, parts='1 Car Repair Tools', image=None, note='Outside the Mojave map.'))
     policy = (source / 'drivables/WorldDistributionPolicy.h').read_text()
+    entries.extend(field_finds(records, field, esm, config, policy))
     managed = {f'{int(value, 16):06X}' for value in re.findall(r'0x[0-9A-Fa-f]+', re.search(r'kVehicleIDs\[kCount\] = \{([^}]+)', policy)[1])}
     exported = {e['ref'] for e in entries if e['kind'] == 'discovery'}
     assert managed <= exported, f'undocumented managed placements: {managed - exported}'
-    expected_profiles = {int(s[7:]) for s in config.sections() if s.startswith('Vehicle') and s[7:].isdigit() and config[s].get('sRouteClass') != 'horse'}
+    expected_profiles = {int(s[7:]) for s in config.sections() if s.startswith('Vehicle') and s[7:].isdigit() and (config[s].get('sRouteClass') != 'horse' or config[s].get('sMountNoun') in ('brahmin', 'bighorner'))}
     assert {e['profile'] for e in entries if 'profile' in e} == expected_profiles, 'undocumented vehicle profile'

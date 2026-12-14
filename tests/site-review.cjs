@@ -37,7 +37,8 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
       await page.locator('#control-ride').selectOption(ride);
       assert.equal(await page.locator('.keyboard-diagram').isVisible(), true);
       assert.doesNotMatch(await page.locator('#control-rows').textContent(), /undefined|D-pad|Left stick|Right stick/);
-      assert.ok(await page.locator('#control-rows kbd').filter({hasText:/^E$/}).count());
+      const key = {wingsuit:'Space', 'mounted-lasso':'Left Ctrl', customise:'Space'}[ride] || 'E';
+      assert.ok((await page.locator('#control-rows kbd').allTextContents()).includes(key), ride);
     }
     await page.locator('#control-ride').selectOption('car');
     const row = action => page.locator('#control-rows li').filter({has:page.locator('strong', {hasText:action})});
@@ -122,8 +123,50 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/, ''
     assert.match(await defaults.textContent(), /Handling presetBalanced/);
     assert.match(await defaults.textContent(), /Vehicles to findOn/);
     assert.match(await defaults.textContent(), /Debug free spawningOff/);
+    assert.match(await defaults.textContent(), /Potato modeOffEasy roadsOffRemember vehicle POVOff/);
+    assert.match(await defaults.textContent(), /Camera motionReduced/);
+    assert.doesNotMatch(await defaults.textContent(), /Loading wheel|Main menu background/);
+    await page.goto(base + '/#new');
+    assert.equal(await page.locator('#new > article').count(), 10);
+    await page.locator('.kit-list summary').click();
+    assert.equal(await page.locator('.kit-list li').count(), 16);
+    const topics = await page.locator('#new a[href^="#controls="]').evaluateAll(links => links.map(a => a.hash.slice(10)));
+    assert.equal(topics.length, 9);
+    for (const id of topics) {
+      await page.goto(base + '/#controls=' + id);
+      await page.waitForFunction(id => document.querySelector('#control-ride').value === id, id);
+      assert.equal(await page.locator('#driving-controls').isVisible(), true);
+      if (['wingsuit','lasso','mounted-lasso','customise'].includes(id))
+        assert.doesNotMatch(await page.locator('#control-rows').textContent(), /Get off|Open Pip-Boy/);
+    }
+    await page.goto(base + '/#lasso');
+    await page.locator('#lasso a[href="#ride=lasso-goodsprings"]').click();
+    await page.locator('.detail-description a[href="#ride=bighorner-goodsprings"]').click();
+    await page.locator('.ride-row[data-id="bighorner-goodsprings"][aria-current="true"]').waitFor();
+    assert.match(await page.locator('.requirements').textContent(), /Survival40/);
+    await page.locator('#spoilers').uncheck();
+    assert.equal(await page.locator('#discovery-detail a[href^="#"]').count(), 0);
+    await page.locator('#spoilers').check();
+    await page.locator('#search').fill('wing suit');
+    assert.equal(await page.locator('.ride-row').count(), 2);
+    await page.locator('.detail-actions a[href="#wingsuit"]').click();
+    await page.locator('#wingsuit a[href="#controls=wingsuit"]').click();
+    await page.locator('#control-device').selectOption('deck');
+    assert.equal(await row('Spread / fold wings').locator('kbd').textContent(), 'Y');
+    assert.equal(await row('Change camera').locator('kbd').textContent(), 'L1');
+    await page.locator('#control-ride').selectOption('mounted-lasso');
+    assert.equal(await row('Cast / release').locator('kbd').textContent(), 'R1');
+    await page.locator('#control-ride').selectOption('lasso');
+    assert.equal(await row('Cast / release').locator('kbd').textContent(), 'R2');
     for (const width of [390,360]) {
       await page.setViewportSize({width, height:844});
+      await page.goto(base + '/#new');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'new chapters fit on a phone');
+      await page.locator('#new .guide-jumps a[href="#crusher"]').click();
+      await page.locator('#crusher .field-links a').click();
+      await page.locator('.ride-row[data-id="gibson-crusher"][aria-current="true"]').waitFor();
+      assert.match(await page.locator('#discovery-detail').textContent(), /Scrap Metal/);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'crusher details fit on a phone');
       await page.goto(base + '/#driving');
       await page.getByRole('button', {name:'Simpler text'}).click();
       await page.locator('#control-device').selectOption('keyboard');

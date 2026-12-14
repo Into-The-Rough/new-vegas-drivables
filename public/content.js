@@ -1,7 +1,8 @@
 window.DRIVABLES = {
   "counts": {
-    "vehicles": 48,
-    "placements": 72,
+    "vehicles": 52,
+    "placements": 87,
+    "services": 1,
     "herds": 5,
     "rewards": 11,
     "roadFinds": 1,
@@ -2225,6 +2226,419 @@ window.DRIVABLES = {
       "parts": "1 Car Repair Tools",
       "image": "fleet/bucket-loader-studio.webp",
       "note": "Outside the Mojave map."
+    },
+    {
+      "id": "flea-repconn",
+      "name": "Fusion Flea",
+      "category": "Cars",
+      "kind": "discovery",
+      "ref": "000E1A",
+      "location": "REPCONN headquarters. Look beside the wrecks in the south car park.",
+      "region": "Mojave",
+      "mapPoint": [
+        1120.0,
+        40335.0
+      ],
+      "approximate": false,
+      "state": "Repair needed",
+      "condition": "Damaged engine.",
+      "reserve": "Empty coolant reservoir.",
+      "fuel": "Reactor Coolant",
+      "parts": "No items",
+      "repair": 40,
+      "tools": 0,
+      "note": "Check F10 → World → Vehicles to find → Fusion Flea at REPCONN.",
+      "image": "fleet/fusion-flea.webp",
+      "profile": 101,
+      "acquisition": "Inspect the car with Repair 40. No toolbox is needed. Add Reactor Coolant before driving.",
+      "guide": "fusion-flea"
+    },
+    {
+      "id": "glider-black-mountain",
+      "name": "Hang Glider",
+      "category": "Air",
+      "kind": "discovery",
+      "ref": "000E7C",
+      "location": "Black Mountain. Check the inner wall of the metal structure.",
+      "region": "Mojave",
+      "mapPoint": [
+        3510.0,
+        7265.0
+      ],
+      "approximate": false,
+      "state": "Packed Hang Glider",
+      "condition": "Folded in a pack.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "The Boomer Munitions Manager at Nellis also stocks the pack once you have permission to trade.",
+      "image": "fleet/hang-glider.webp",
+      "profile": 65,
+      "acquisition": "Take the Packed Hang Glider. Outdoors, drop one from Misc in the Pip-Boy. Choose Fly and hold Jump to launch.",
+      "guide": "hang-glider"
+    },
+    {
+      "id": "glider-jacobstown",
+      "name": "Hang Glider",
+      "category": "Air",
+      "kind": "discovery",
+      "ref": "000E7E",
+      "location": "North of Jacobstown, by the tank on the high ridge. Approach the stone rim from the south and aim into the gap for Take.",
+      "region": "Mojave",
+      "mapPoint": [
+        -112053.0,
+        110469.0
+      ],
+      "approximate": false,
+      "state": "Packed Hang Glider",
+      "condition": "Folded in a pack.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "The Boomer Munitions Manager at Nellis also stocks the pack once you have permission to trade.",
+      "image": "fleet/hang-glider.webp",
+      "profile": 65,
+      "acquisition": "Take the Packed Hang Glider. Outdoors, drop one from Misc in the Pip-Boy. Choose Fly and hold Jump to launch.",
+      "guide": "hang-glider"
+    },
+    {
+      "id": "glider-snipers-nest",
+      "name": "Hang Glider",
+      "category": "Air",
+      "kind": "discovery",
+      "ref": "000E7F",
+      "location": "Sniper’s Nest. Look along the ridge beside the camp.",
+      "region": "Mojave",
+      "mapPoint": [
+        50885.0,
+        -89140.0
+      ],
+      "approximate": false,
+      "state": "Packed Hang Glider",
+      "condition": "Folded in a pack.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "The Boomer Munitions Manager at Nellis also stocks the pack once you have permission to trade.",
+      "image": "fleet/hang-glider.webp",
+      "profile": 65,
+      "acquisition": "Take the Packed Hang Glider. Outdoors, drop one from Misc in the Pip-Boy. Choose Fly and hold Jump to launch.",
+      "guide": "hang-glider"
+    },
+    {
+      "id": "wingsuit-nellis",
+      "name": "Wingsuit Pack",
+      "category": "Gear",
+      "kind": "discovery",
+      "ref": "000E79",
+      "location": "Nellis hangars. Look between the generator and the hangar entrance.",
+      "region": "Mojave",
+      "mapPoint": [
+        35760.0,
+        146110.0
+      ],
+      "approximate": false,
+      "state": "Pick up",
+      "condition": "Ready to use.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "Also sold by Blake at Crimson Caravan, Quartermaster Bardon at Hoover Dam and the Boomer Munitions Manager at Nellis, subject to trade access.",
+      "image": "screens/wingsuit.webp",
+      "acquisition": "Equip the Wingsuit Pack under Apparel. Step off a high ledge and press Jump once you’re falling.",
+      "guide": "wingsuit"
+    },
+    {
+      "id": "wingsuit-guardian",
+      "name": "Wingsuit Pack",
+      "category": "Gear",
+      "kind": "discovery",
+      "ref": "000E7B",
+      "location": "Guardian Peak. Look on the ground by the tent.",
+      "region": "Mojave",
+      "mapPoint": [
+        96548.5,
+        71412.1015625
+      ],
+      "approximate": false,
+      "state": "Pick up",
+      "condition": "Ready to use.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "Also sold by Blake at Crimson Caravan, Quartermaster Bardon at Hoover Dam and the Boomer Munitions Manager at Nellis, subject to trade access.",
+      "image": "screens/wingsuit.webp",
+      "acquisition": "Equip the Wingsuit Pack under Apparel. Step off a high ledge and press Jump once you’re falling.",
+      "guide": "wingsuit"
+    },
+    {
+      "id": "bighorner-goodsprings",
+      "name": "Saddled Bighorner",
+      "category": "Mounts",
+      "kind": "discovery",
+      "ref": "000E86",
+      "location": "Goodsprings. Look beside the hitching rail for the animal with a saddle.",
+      "region": "Mojave",
+      "mapPoint": [
+        -68510.0,
+        3920.0
+      ],
+      "approximate": false,
+      "state": "Tame with Survival",
+      "condition": "Already saddled.",
+      "reserve": "Uses stamina.",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "",
+      "image": "fleet/bighorner.webp",
+      "profile": 66,
+      "survival": "40",
+      "access": "Tame",
+      "acquisition": "Activate the saddled Bighorner with Survival 40. Use the mount controls. Horn triggers a headbutt.",
+      "guide": "new-mounts"
+    },
+    {
+      "id": "bighorner-jacobstown",
+      "name": "Saddled Bighorner",
+      "category": "Mounts",
+      "kind": "discovery",
+      "ref": "000E87",
+      "location": "Jacobstown. Look near the lodge for the saddled Bighorner.",
+      "region": "Mojave",
+      "mapPoint": [
+        -109020.0,
+        94070.0
+      ],
+      "approximate": false,
+      "state": "Tame with Survival",
+      "condition": "Already saddled.",
+      "reserve": "Uses stamina.",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "",
+      "image": "fleet/bighorner.webp",
+      "profile": 66,
+      "survival": "40",
+      "access": "Tame",
+      "acquisition": "Activate the saddled Bighorner with Survival 40. Use the mount controls. Horn triggers a headbutt.",
+      "guide": "new-mounts"
+    },
+    {
+      "id": "brahmin-novac",
+      "name": "Pack Brahmin Mount",
+      "category": "Mounts",
+      "kind": "discovery",
+      "ref": "000E88",
+      "location": "Novac. Check the barrel by the hitching rail. Look for stirrups and a saddle.",
+      "region": "Mojave",
+      "mapPoint": [
+        20210.0,
+        -33120.0
+      ],
+      "approximate": false,
+      "state": "Owned locally",
+      "condition": "Already saddled.",
+      "reserve": "Uses stamina.",
+      "fuel": "None",
+      "parts": "1,500 caps to buy",
+      "repair": 0,
+      "tools": 0,
+      "note": "",
+      "image": "fleet/brahmin.webp",
+      "profile": 67,
+      "access": "Buy or steal",
+      "acquisition": "Activate the saddled Brahmin and choose Buy or Steal. After buying, activate it again to ride.",
+      "guide": "new-mounts"
+    },
+    {
+      "id": "brahmin-188",
+      "name": "Pack Brahmin Mount",
+      "category": "Mounts",
+      "kind": "discovery",
+      "ref": "000E89",
+      "location": "188 Trading Post. Look for the saddle beside the parked trucks.",
+      "region": "Mojave",
+      "mapPoint": [
+        31660.0,
+        32380.0
+      ],
+      "approximate": false,
+      "state": "Owned locally",
+      "condition": "Already saddled.",
+      "reserve": "Uses stamina.",
+      "fuel": "None",
+      "parts": "1,500 caps to buy",
+      "repair": 0,
+      "tools": 0,
+      "note": "",
+      "image": "fleet/brahmin.webp",
+      "profile": 67,
+      "access": "Buy or steal",
+      "acquisition": "Activate the saddled Brahmin and choose Buy or Steal. After buying, activate it again to ride.",
+      "guide": "new-mounts"
+    },
+    {
+      "id": "lasso-goodsprings",
+      "name": "Cowboy Lasso",
+      "category": "Gear",
+      "kind": "discovery",
+      "ref": "000E52",
+      "location": "Goodsprings. Look on the ground at the hitching rail.",
+      "region": "Mojave",
+      "mapPoint": [
+        -68462.0,
+        3812.0
+      ],
+      "approximate": false,
+      "state": "Pick up",
+      "condition": "Ready to use.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "Hold Sneak to reel in a wild horse, then use Activate when Tame appears.",
+      "image": "screens/lasso.webp",
+      "acquisition": "Take the coil and equip the Cowboy Lasso. Draw it, hold Aim to wind up and press Attack to cast.",
+      "guide": "lasso"
+    },
+    {
+      "id": "lasso-novac",
+      "name": "Cowboy Lasso",
+      "category": "Gear",
+      "kind": "discovery",
+      "ref": "000E53",
+      "location": "Novac. Check the hitching rail beside the fire barrel.",
+      "region": "Mojave",
+      "mapPoint": [
+        20162.0,
+        -33185.0
+      ],
+      "approximate": false,
+      "state": "Pick up",
+      "condition": "Ready to use.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "Hold Sneak to reel in a wild horse, then use Activate when Tame appears.",
+      "image": "screens/lasso.webp",
+      "acquisition": "Take the coil and equip the Cowboy Lasso. Draw it, hold Aim to wind up and press Attack to cast.",
+      "guide": "lasso"
+    },
+    {
+      "id": "lasso-188",
+      "name": "Cowboy Lasso",
+      "category": "Gear",
+      "kind": "discovery",
+      "ref": "000E54",
+      "location": "188 Trading Post. Approach from the west and aim beside the hitching rail or between its posts.",
+      "region": "Mojave",
+      "mapPoint": [
+        31824.0,
+        32312.0
+      ],
+      "approximate": false,
+      "state": "Pick up",
+      "condition": "Ready to use.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "Hold Sneak to reel in a wild horse, then use Activate when Tame appears.",
+      "image": "screens/lasso.webp",
+      "acquisition": "Take the coil and equip the Cowboy Lasso. Draw it, hold Aim to wind up and press Attack to cast.",
+      "guide": "lasso"
+    },
+    {
+      "id": "lasso-outpost",
+      "name": "Cowboy Lasso",
+      "category": "Gear",
+      "kind": "discovery",
+      "ref": "000E55",
+      "location": "Mojave Outpost. The coil is on the ground beside the hitching rail.",
+      "region": "Mojave",
+      "mapPoint": [
+        -84595.0,
+        -101148.0
+      ],
+      "approximate": false,
+      "state": "Pick up",
+      "condition": "Ready to use.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "Hold Sneak to reel in a wild horse, then use Activate when Tame appears.",
+      "image": "screens/lasso.webp",
+      "acquisition": "Take the coil and equip the Cowboy Lasso. Draw it, hold Aim to wind up and press Attack to cast.",
+      "guide": "lasso"
+    },
+    {
+      "id": "gibson-crusher",
+      "name": "Car crusher",
+      "category": "Services",
+      "kind": "service",
+      "ref": "000FAA",
+      "location": "Gibson Scrapyard. Look for the press on the driveway and the control station beside the bed.",
+      "region": "Mojave",
+      "mapPoint": [
+        25230.0,
+        -20840.0
+      ],
+      "approximate": false,
+      "state": "Scrapyard",
+      "condition": "Pays caps and Scrap Metal.",
+      "reserve": "",
+      "fuel": "None",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "The press permanently destroys accepted vehicles and their contents.",
+      "image": "screens/crusher.webp",
+      "access": "Use controls",
+      "acquisition": "Park on the bed, get out and empty the boot. Check the offer at the controls before confirming.",
+      "guide": "crusher"
+    },
+    {
+      "id": "flea-thunderdome",
+      "name": "Fusion Flea",
+      "category": "Cars",
+      "kind": "discovery",
+      "ref": "030F06",
+      "location": "Thunderdome. East of the arrival point, beside the stunt equipment.",
+      "region": "Thunderdome",
+      "mapPoint": null,
+      "approximate": false,
+      "state": "Ready to drive",
+      "condition": "Working car.",
+      "reserve": "Check the coolant gauge.",
+      "fuel": "Reactor Coolant",
+      "parts": "No items",
+      "repair": 0,
+      "tools": 0,
+      "note": "",
+      "image": "fleet/fusion-flea.webp",
+      "profile": 101,
+      "acquisition": "Open F10 → Racing → Thunderdome. Look for the small blue car with a bubble canopy.",
+      "guide": "fusion-flea"
     }
   ],
   "rails": [
@@ -2294,6 +2708,38 @@ window.DRIVABLES = {
   ],
   "defaults": [
     {
+      "name": "Potato mode",
+      "value": "Off"
+    },
+    {
+      "name": "Easy roads",
+      "value": "Off"
+    },
+    {
+      "name": "Remember vehicle POV",
+      "value": "Off"
+    },
+    {
+      "name": "Rain on the windscreen",
+      "value": "On"
+    },
+    {
+      "name": "Ride popups",
+      "value": "On"
+    },
+    {
+      "name": "Native compass",
+      "value": "Off"
+    },
+    {
+      "name": "Fit short driver to seat",
+      "value": "Off"
+    },
+    {
+      "name": "Fusion Flea at REPCONN",
+      "value": "On"
+    },
+    {
       "name": "Handling preset",
       "value": "Balanced"
     },
@@ -2303,7 +2749,7 @@ window.DRIVABLES = {
     },
     {
       "name": "Camera motion",
-      "value": "Full"
+      "value": "Reduced"
     },
     {
       "name": "Mount camera behind",
@@ -2346,18 +2792,6 @@ window.DRIVABLES = {
       "value": "On"
     },
     {
-      "name": "Loading screens",
-      "value": "On"
-    },
-    {
-      "name": "Loading wheel",
-      "value": "On"
-    },
-    {
-      "name": "Main menu background",
-      "value": "On"
-    },
-    {
       "name": "Stunt XP",
       "value": "On"
     },
@@ -2366,7 +2800,7 @@ window.DRIVABLES = {
       "value": "On"
     },
     {
-      "name": "Horse view steering",
+      "name": "Mount view steering",
       "value": "On"
     },
     {
@@ -2415,6 +2849,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Subaru Impreza GC8",
         "detail": "2.0-litre boxer engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": false,
+        "body": true
       }
     },
     {
@@ -2437,6 +2876,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Challenger 426 Hemi",
         "detail": "V8 engine and exhaust recordings. Shared by the Hotrod and Ford Falcon Interceptor."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2535,6 +2979,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Toyota Corolla E30",
         "detail": "1.2-litre four-cylinder engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2580,6 +3029,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Subaru Impreza GD WRX",
         "detail": "2.0-litre boxer engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2602,6 +3056,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Shelby GT500",
         "detail": "5.4-litre V8 recordings give the nuclear Corvega its engine sound."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2625,6 +3084,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Ram 2500 Cummins",
         "detail": "5.9-litre straight-six diesel engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2672,6 +3136,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Challenger 426 Hemi",
         "detail": "V8 recordings provide the sound of the fuel-cell-powered Highwayman."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2695,6 +3164,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Ford Crown Victoria",
         "detail": "4.6-litre V8 engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2739,6 +3213,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "BMW 420d",
         "detail": "2.0-litre N47 engine recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -2875,6 +3354,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Datsun 240Z",
         "detail": "2.4-litre straight-six engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": false,
+        "body": true
       }
     },
     {
@@ -3051,6 +3535,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Challenger 426 Hemi",
         "detail": "V8 engine and exhaust recordings. Shared by the Hotrod and Ford Falcon Interceptor."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -3073,6 +3562,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Buick Regal",
         "detail": "V8 exhaust-microphone recordings form the main engine layer."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -3119,6 +3613,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Ram 1500 Hemi",
         "detail": "5.7-litre V8 engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": false,
+        "tint": true,
+        "body": false
       }
     },
     {
@@ -3330,6 +3829,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Ram 2500 Cummins",
         "detail": "5.9-litre straight-six diesel engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -3353,6 +3857,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Dodge Ram 2500 Cummins",
         "detail": "5.9-litre straight-six diesel engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": true,
+        "tint": true,
+        "body": true
       }
     },
     {
@@ -3397,6 +3906,11 @@ window.DRIVABLES = {
       "sound": {
         "source": "Subaru Impreza GD WRX",
         "detail": "2.0-litre boxer engine and exhaust recordings."
+      },
+      "kit": {
+        "plate": false,
+        "tint": true,
+        "body": false
       }
     },
     {
@@ -3466,6 +3980,76 @@ window.DRIVABLES = {
       }
     },
     {
+      "profile": 65,
+      "name": "Hang Glider",
+      "category": "Air",
+      "mph": 58.16,
+      "kmh": 93.6,
+      "description": "A folding, single-seat glider. Drop the pack outdoors, launch into clear space and circle in thermals.",
+      "fuel": "None",
+      "cargo": 15.0,
+      "entries": [
+        "glider-black-mountain",
+        "glider-jacobstown",
+        "glider-snipers-nest"
+      ],
+      "image": "fleet/hang-glider.webp",
+      "passengers": 0,
+      "passengerNote": "",
+      "boost": false,
+      "parachute": true,
+      "sound": {
+        "source": "Airflow",
+        "detail": "Wind and glider sounds without an engine."
+      }
+    },
+    {
+      "profile": 66,
+      "name": "Saddled Bighorner",
+      "category": "Mounts",
+      "mph": 14.38,
+      "kmh": 23.14,
+      "description": "Sturdy Mojave mountain bighorner fitted with a leather ridge saddle. Nimble on hills, heavy horn charge.",
+      "fuel": "None",
+      "cargo": 0,
+      "entries": [
+        "bighorner-goodsprings",
+        "bighorner-jacobstown"
+      ],
+      "image": "fleet/bighorner.webp",
+      "passengers": 0,
+      "passengerNote": "",
+      "boost": true,
+      "parachute": false,
+      "sound": {
+        "source": "Bighorner",
+        "detail": "Hoofbeats and a headbutt on the horn control."
+      }
+    },
+    {
+      "profile": 67,
+      "name": "Pack Brahmin Mount",
+      "category": "Mounts",
+      "mph": 8.31,
+      "kmh": 13.37,
+      "description": "Two-headed Mojave pack bull with a caravan saddle and flank bags. Slow and steady, built to haul heavy loads and carts.",
+      "fuel": "None",
+      "cargo": 0,
+      "entries": [
+        "brahmin-novac",
+        "brahmin-188"
+      ],
+      "image": "fleet/brahmin.webp",
+      "passengers": 0,
+      "passengerNote": "",
+      "boost": true,
+      "parachute": false,
+      "sound": {
+        "source": "Brahmin",
+        "detail": "Use the horn control to hear the Brahmin moo."
+      }
+    },
+    {
       "profile": 100,
       "name": "Go-kart",
       "category": "Oddballs",
@@ -3485,6 +4069,29 @@ window.DRIVABLES = {
       "sound": {
         "source": "250cc dirt bike recordings",
         "detail": "Stationary idle, separate on-load and off-load loops across eight engine stages, with their own start and shutdown cues."
+      }
+    },
+    {
+      "profile": 101,
+      "name": "Fusion Flea",
+      "category": "Cars",
+      "mph": 44.1,
+      "kmh": 70.97,
+      "description": "A single seat under a bubble canopy, with a reactor driving the lone rear wheel.",
+      "fuel": "Reactor Coolant",
+      "cargo": 60.0,
+      "entries": [
+        "flea-repconn",
+        "flea-thunderdome"
+      ],
+      "image": "fleet/fusion-flea.webp",
+      "passengers": 0,
+      "passengerNote": "",
+      "boost": false,
+      "parachute": false,
+      "sound": {
+        "source": "Electric monowheel recordings",
+        "detail": "Compact electric drive sounds. Silent at rest, with a reversing beep and small horn."
       }
     }
   ],

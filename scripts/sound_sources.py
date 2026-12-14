@@ -36,6 +36,9 @@ SOURCES = {
 }
 
 UNPOWERED = {
+    65: ('Airflow', 'Wind and glider sounds without an engine.'),
+    66: ('Bighorner', 'Hoofbeats and a headbutt on the horn control.'),
+    67: ('Brahmin', 'Use the horn control to hear the Brahmin moo.'),
     3: ('Bicycle recordings', 'Pedalling, chain, freewheel, tyres, brakes, bell and landing sounds.'),
     6: ('Skateboard recordings', 'Wheel roll, kicks, deck pops, landings and scrapes.'),
     8: ('Cycle and contact sounds', 'Wheel movement and contact sounds without an engine layer.'),
@@ -49,5 +52,7 @@ UNPOWERED = {
 
 def sound_source(config, profile):
     key = config.get('sAudioProfile', '')
+    if key == 'drivables:golf_cart':
+        key = 'golf_cart'
     title, detail = SOURCES[key] if key else UNPOWERED[3 if profile in (63, 64) else profile]
     return dict(source=title, detail=detail)

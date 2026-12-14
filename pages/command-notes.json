@@ -439,5 +439,17 @@
     "returns": "1 if the ride was standing at a mark, 0 otherwise.",
     "note": "With no vehicle named, the calling reference is used, then the ride carrying the player.",
     "example": "DrvContinueRide MyCarRef"
+  },
+  "DrvSendToGarage": {
+    "group": "Vehicles",
+    "description": "Store an owned, idle vehicle in the garage for free.",
+    "returns": "1 on success, 0 if refused.",
+    "note": "The boot contents stay with it. Omit the vehicle to use the calling reference."
+  },
+  "DrvScrapVehicle": {
+    "group": "Vehicles",
+    "description": "Permanently scrap an eligible created vehicle and destroy its boot contents.",
+    "returns": "1 on success, 0 if refused.",
+    "note": "Empty the boot first. Omit the vehicle to use the calling reference. For ordinary world placements use the press at Gibson Scrapyard."
   }
 }

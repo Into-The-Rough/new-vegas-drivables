@@ -72,7 +72,7 @@ python3 scripts/build-pages.py
 npm run check
 ```
 
-The export combines the placement audit with current ESM form records, horse
+Edit the 1.1.0 chapters in `pages/field-guide.html`. The page builder inserts those chapters and expands their screenshot references. The export combines the placement audit with current ESM form records, horse
 records, shipped INI defaults, supplies, cargo limits, speeds and race routes.
 It checks the form manifest against the ESM hash and checks coverage of current
 vehicle profiles and managed discoveries. The existing map calibration is retained. Speeds use
@@ -84,7 +84,7 @@ profile selects each description. Passenger counts, boost and parachute support
 come directly from the vehicle configuration.
 GitHub Actions publishes the committed export without access to private sources.
 
-The guide covers 48 vehicle types and 72 discoveries, including eleven in TTW and two in the optional Long 15, alongside five wild herds. The showroom, arena loans and road finds have separate acquisition entries. Camp Golf provides the Golf Cart discovery. The go-kart
+The guide covers 52 ride types and 87 discoveries, including eleven in TTW and two in the optional Long 15, alongside five wild herds and the Gibson Scrapyard crusher. The showroom, arena loans and road finds have separate acquisition entries. Camp Golf provides the Golf Cart discovery. The go-kart
 comes from the `racing.karts` add-on pack rather than the main INI, exported as
 profile 100 with its own studio render. The nine hitching rails are read from
 `tools/add_hitching_rails.py` and drawn on the placement map beside the herds.
@@ -130,14 +130,13 @@ Truck manifests. Older donor recommendations can describe superseded choices.
 The driving guide follows the current ride hints and runtime policies. Sound
 sources describe the recording basis, independently of fuel type and vehicle lore.
 
-The visual controller reference has fifteen ride layouts, Xbox and Steam Deck
+The visual controller reference has 23 ride, gear and garage layouts, Xbox and Steam Deck
 labels, and a weapon-drawn mode. `control-data.js` follows `RideControlsPolicy.h`,
 the current plane input and parachute input. Shared actions assume the stock
 Fallout pad layout. Stunt combinations use the same button renderer. Check the
-source again when controls change, including tap/hold behaviour. The loading
-options in the FAQ follow `ConfigMenu.cpp` and `LoadingOptions.cpp`. The FAQ allows the author’s tentative 2027 timing for revisiting NVForever.
+source again when controls change, including tap/hold behaviour. The FAQ follows ConfigMenu.cpp and WorldPage.cpp. The FAQ allows the author’s tentative 2027 timing for revisiting NVForever.
 
-Additional vehicle images use the mod's 25 studio loading-screen renders. They
+The 1.1.0 chapters and four new fleet entries use in-game captures. Older vehicle images use the mod's 25 studio loading-screen renders. They
 are exported at their intended display aspect ratio, with small catalogue
 thumbnails. Another 23 renders use the matching shipped models and liveries. Eight guide stills come from the author's own videos. The source
 folders and frame positions are recorded in `scripts/media_sources.py`. Refresh

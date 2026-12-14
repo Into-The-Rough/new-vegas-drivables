@@ -16,7 +16,7 @@
     ['Skateboard','Manual','Hold Handbrake while moving.','Holding it too long can throw you off.'],
     ['Skateboard','Spin','Hold Left or Right in the air.','180 up to 720. Land a half spin and you ride switch, tail first.'],
     ['Skateboard','Grab','Hold Handbrake in the air.','A kickflip can’t be grabbed.'],
-    ['Skateboard','Pump','Hold Jump up a ramp’s curve, release at the top.','Run out of speed on a ramp and the board turns round and rolls back.'],
+    ['Skateboard','Pump','Hold Jump up a ramp’s curve, release at the top.','Steer left or right near a stop on a steep ramp for a 180 kickturn. Stay centred to roll backwards.'],
     ['Skateboard','Grind','Come down on a rail or a ledge edge with some speed.','Along the rail is a 50-50, across it a boardslide. Jump to get off. The rails are in the Thunderdome skatepark.'],
     ['Hopper','Charged jump','Hold Jump while grounded, then release.','Forward keeps the ride bouncing. Steer to change direction.'],
     ['Pogo Stick','Charged jump','Hold Jump while grounded, then release.','Use Forward to bounce and steer to change direction. No fuel is needed.'],

@@ -33,7 +33,7 @@ CAPTURES = {
 
 
 def vehicle_image(profile):
-    name = RENDERS.get(profile)
+    name = {65: 'hang-glider', 66: 'bighorner', 67: 'brahmin', 101: 'fusion-flea'}.get(profile, RENDERS.get(profile))
     if profile in STUDIO_RENDERS:
         name = STUDIO_RENDERS[profile] + '-studio'
     return f'fleet/{name}.webp' if name else None
@@ -50,7 +50,10 @@ def export_renders(source, assets, names=None):
     fleet = assets / 'fleet'
     fleet.mkdir(parents=True, exist_ok=True)
     for name in RENDERS.values() if names is None else names:
-        with Image.open(source / f'mod/textures/interface/loading/drivables/{name}.dds') as image:
+        path = source / f'mod/textures/interface/loading/drivables/{name}.dds'
+        if not path.exists() and all((fleet / f'{name}{suffix}.webp').exists() for suffix in ('', '-thumb')):
+            continue
+        with Image.open(path) as image:
             #loading textures are stored at 2:1 and displayed at 16:9 in game
             save_vehicle_image(image, fleet / f'{name}.webp')
 

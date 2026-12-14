@@ -2,7 +2,7 @@
   const data = window.DRIVABLES;
   const $ = id => document.getElementById(id);
   const escape = text => String(text ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const categories = ['All','Cars','Bikes','Air','Water','Armour','Industrial','Oddballs','Horses'];
+  const categories = ['All','Cars','Bikes','Air','Water','Armour','Industrial','Oddballs','Horses','Mounts','Gear','Services'];
   let category = 'All';
   let selected = 'v-000caa';
   let toastTimer;
@@ -22,10 +22,11 @@
   }
 
   function filtered() {
-    const query = $('search').value.trim().toLowerCase();
+    const normalise = text => text.toLowerCase().replace(/[\s-]+/g, '');
+    const query = normalise($('search').value);
     return data.entries.filter(entry => (category==='All' || entry.category===category)
       && ($('region').value==='All' || entry.region===$('region').value)
-      && [entry.name,entry.category,$('spoilers').checked?entry.state:'',$('spoilers').checked?entry.location:''].join(' ').toLowerCase().includes(query));
+      && normalise([entry.name,entry.category,$('spoilers').checked?entry.state:'',$('spoilers').checked?entry.location:''].join(' ')).includes(query));
   }
 
   function shareHash(id) { return `#ride=${encodeURIComponent(id)}`; }
@@ -44,7 +45,7 @@
     $('result-count').textContent = `${entries.length} entries`;
     if (!entries.length) {
       const empty = document.createElement('div'); empty.className='empty-state';
-      empty.innerHTML = '<p>No rides match those filters.</p><button type="button">CLEAR FILTERS</button>';
+      empty.innerHTML = '<p>No entries match those filters.</p><button type="button">CLEAR FILTERS</button>';
       empty.querySelector('button').addEventListener('click', () => { resetFilters(); render(); $('search').focus(); });
       $('discovery-list').append(empty); return;
     }
@@ -64,25 +65,34 @@
   function renderDetail(entry) {
     if (!entry) { $('discovery-detail').innerHTML='<p class="empty-state">Try a different search or category.</p>'; return; }
     const show = $('spoilers').checked;
-    const label = entry.kind==='herd' ? 'Survival' : 'Repair';
-    const skill = entry.kind==='herd' ? entry.survival : entry.repair || 'None';
+    const pickup = entry.category === 'Gear' || entry.guide === 'hang-glider';
+    const nearby = show && entry.mapPoint ? data.entries.filter(other =>
+      other !== entry && other.mapPoint && other.name !== entry.name &&
+      Math.hypot(entry.mapPoint[0]-other.mapPoint[0], entry.mapPoint[1]-other.mapPoint[1]) < 2500) : [];
+    const label = entry.survival ? 'Survival' : 'Repair';
+    const skill = entry.survival || entry.repair || 'None';
+    const access = entry.access || (entry.kind==='herd' ? 'Tame first' :
+      ['Arena loan','Race loan'].includes(entry.state) ? 'Loan' :
+      entry.kind==='reward' ? 'Earned' : entry.kind==='excluded' ? 'Not placed' :
+      entry.repair ? 'Restore' : entry.state==='Quest reward' ? 'Quest' : 'Discover');
     $('discovery-detail').innerHTML = `
       <div class="detail-main">
       <p class="detail-index">${escape(entry.category)}${show ? ' / ' + escape(entry.region) : ''}</p>
       <h3>${escape(entry.name)}</h3>
       ${show ? `<p class="detail-state">${escape(entry.state)}</p>` : ''}
-      ${entry.image?`<figure class="detail-image"><a href="assets/${escape(entry.image)}" data-lightbox data-caption="${escape(entry.name)} · vehicle image"><img src="assets/${escape(entry.image)}" width="1024" height="576" alt="${escape(entry.name)} vehicle image"></a><figcaption>View image · enlarge →</figcaption></figure>`:''}
+      ${entry.image?`<figure class="detail-image"><a href="assets/${escape(entry.image)}" data-lightbox data-caption="${escape(entry.name)} · image"><img src="assets/${escape(entry.image)}" width="1024" height="576" alt="${escape(entry.name)} image"></a><figcaption>View image · enlarge →</figcaption></figure>`:''}
       <p class="detail-location">${escape(show?entry.location:'Exact location hidden. Enable “Show map details” to see directions.')}${show&&entry.approximate?'<small>Regional map pin · follow these directions inside the area.</small>':''}</p>
-      ${show ? `<dl class="requirements"><div><dt>${label}</dt><dd>${escape(skill)}</dd></div><div><dt>Supplies</dt><dd>${escape(entry.parts)}</dd></div><div><dt>Runs on</dt><dd>${escape(entry.fuel)}</dd></div><div><dt>Access</dt><dd>${entry.kind==='herd'?'Tame first':entry.state==='PENDING'?'PENDING':['Arena loan','Race loan'].includes(entry.state)?'Loan':entry.kind==='reward'?'Earned':entry.kind==='excluded'?'Not placed':entry.repair?'Restore':entry.state==='Quest reward'?'Quest':'Discover'}</dd></div></dl>` : ''}
+      ${show && !pickup && entry.kind !== 'service' ? `<dl class="requirements"><div><dt>${label}</dt><dd>${escape(skill)}</dd></div><div><dt>Supplies</dt><dd>${escape(entry.parts)}</dd></div><div><dt>Runs on</dt><dd>${escape(entry.fuel)}</dd></div><div><dt>Access</dt><dd>${escape(access)}</dd></div></dl>` : ''}
       </div>
       <div class="detail-description">
-      <p class="detail-label acquisition-label">${entry.kind==='herd'?'Taming':'How to get it'}</p>
+      <p class="detail-label acquisition-label">${entry.kind==='service'?'How to use it':entry.kind==='herd'?'Taming':'How to get it'}</p>
       <p class="body-copy acquisition-copy">${escape(show?entry.acquisition:'Unlock details are hidden in this map.')}</p>
-      <p class="detail-label reserve-label">${entry.kind==='herd'?'At the herd':'Starting condition'}</p>
+      <p class="detail-label reserve-label">${entry.kind==='service'?'Payment':entry.kind==='herd'?'At the herd':'Starting condition'}</p>
       <p class="body-copy reserve-copy">${escape(show ? entry.condition + ' ' + entry.reserve : 'Starting conditions are hidden in this map.')}</p>
       ${show && entry.note?`<p class="detail-note">${escape(entry.note)}</p>`:''}
+      ${nearby.length ? '<p class="detail-note">Also nearby · '+nearby.map(other => '<a href="'+shareHash(other.id)+'">'+escape(other.name)+'</a>').join(' · ')+'</p>' : ''}
       </div>
-      <div class="detail-actions">${entry.mapPoint&&show?'<button type="button" id="focus-pin">Centre on map</button>':''}<button type="button" id="copy-link">Copy entry link</button></div>`;
+      <div class="detail-actions">${show && entry.guide?'<a class="button" href="#'+escape(entry.guide)+'">How to use it →</a>':''}${entry.mapPoint&&show?'<button type="button" id="focus-pin">Centre on map</button>':''}<button type="button" id="copy-link">Copy entry link</button></div>`;
     $('focus-pin')?.addEventListener('click', () => {
       window.DrivablesMap.focus(entry);
       if (window.matchMedia('(max-width:620px)').matches) $('map-stage').scrollIntoView({block:'center'});
@@ -127,6 +137,17 @@
     if (owner) {
       showView(owner.id);
       requestAnimationFrame(() => anchor.scrollIntoView({block:'start'}));
+      return;
+    }
+    if (params.has('controls')) {
+      showView('driving');
+      const picker = $('control-ride');
+      const ride = params.get('controls');
+      if ([...picker.options].some(option => option.value === ride)) {
+        picker.value = ride;
+        picker.dispatchEvent(new Event('change'));
+      }
+      requestAnimationFrame(() => $('driving-controls').scrollIntoView({block:'start'}));
       return;
     }
     if (params.has('driving')) {
